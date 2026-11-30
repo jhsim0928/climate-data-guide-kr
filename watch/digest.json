@@ -1,20 +1,33 @@
 {
   "date": "2026-11-30",
-  "reviewed_at": "2026-11-30T08:17:05+09:00",
-  "summary": "공지 페이지 276곳 중 25곳이 바뀌었지만 모두 날짜·통계·갱신 시각 같은 표시 변화라 새 공지 후보는 없습니다. 직접 확인 대상(NASA Earthdata 공지 목록·MERRA-2 소식·CERA-20C·GES DISC 공지)은 이번 아침 실행에서 열지 못해 운영자 확인이 필요합니다.",
+  "reviewed_at": "2026-11-30T12:55:00+09:00",
+  "summary": "공지 페이지 276곳 중 25곳이 바뀌었지만 모두 표시 변화였습니다. 낮 직접 확인에서 NASA Earthdata 공지 목록의 NOAA-20 VIIRS 버전 2 연소 면적(VJ164A1) 공개 1건을 새 공지 후보로 올렸습니다.",
   "watch": {
     "date": "2026-11-30",
     "checked": 276,
     "ok": 235,
     "changed": 25
   },
-  "candidates": [],
-  "pr": null,
+  "candidates": [
+    {
+      "dataset": "VIIRS Burned Area (VNP64A1)",
+      "dataset_id": "viirs-burned-area",
+      "level": "info",
+      "date": "2026-11-25",
+      "title": "NOAA-20 VIIRS 버전 2 연소 면적(VJ164A1) 공개",
+      "source": "https://www.earthdata.nasa.gov/data/alerts-outages/noaa-20-viirs-version-2-burned-area-data-product-released",
+      "why": "Suomi NPP 공급 종료로 VNP64A1 생산이 멈춘 뒤 이어 쓸 수 있는 NOAA-20 연소 면적 제품(2018년 2월~최신)이 공개됨"
+    }
+  ],
+  "pr": {
+    "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/43",
+    "number": 43
+  },
   "pending": [
     {
-      "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/42",
-      "title": "공지 후보 2026-11-28: CARRA 재처리판(Version 2) 1건 (직접 확인)",
-      "opened": "2026-11-28"
+      "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/43",
+      "title": "공지 후보 2026-11-30: VIIRS 연소 면적 NOAA-20 버전 2 공개 1건 (직접 확인)",
+      "opened": "2026-11-30"
     }
   ],
   "ignored": [
@@ -206,15 +219,6 @@
       "last_ok": null
     },
     {
-      "url": "https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/cera-20c",
-      "datasets": [
-        "cera20c"
-      ],
-      "error": "HTTP 401 / HTTP 401 (브라우저)",
-      "fails": 55,
-      "last_ok": null
-    },
-    {
       "url": "https://land.copernicus.eu/en/production-updates",
       "datasets": [
         "cgls-lai"
@@ -337,22 +341,6 @@
       "last_ok": null
     },
     {
-      "url": "https://www.earthdata.nasa.gov/data/alerts-outages",
-      "datasets": [
-        "gldas",
-        "imerg",
-        "modis-albedo",
-        "modis-burned-area",
-        "modis-landcover",
-        "modis-snow",
-        "viirs-albedo",
-        "viirs-burned-area"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 55,
-      "last_ok": null
-    },
-    {
       "url": "https://oceancolor.gsfc.nasa.gov/data/reprocessing/",
       "datasets": [
         "goci",
@@ -380,15 +368,6 @@
       "error": "ConnectTimeout: HTTPSConnectionPool(host='climate.mri-jma.go.jp', port=443): Max retries exceeded with url: /pub/ocean/JRA55-do/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='climate.mri-jma.go.jp', port=443)",
       "fails": 3,
       "last_ok": "2026-11-27"
-    },
-    {
-      "url": "https://www.earthdata.nasa.gov/data/projects/merra-2/news",
-      "datasets": [
-        "merra2"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 55,
-      "last_ok": null
     },
     {
       "url": "https://asdc.larc.nasa.gov/project/MISR",
@@ -549,7 +528,11 @@
     }
   ],
   "notes": [
-    "운영자 확인 필요: 아침 실행에서 WebFetch 권한 요청에 응답이 없어(PROVENANCE_REQUIRED) 직접 확인 주소 4곳을 열지 못했습니다 — https://www.earthdata.nasa.gov/data/alerts-outages (IMERG·MERRA-2·GPCP·GLDAS·VIIRS·MODIS 등 NASA 전체), https://www.earthdata.nasa.gov/data/projects/merra-2/news , https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/cera-20c , https://disc.gsfc.nasa.gov/api/alerts?page=1&size=10 . 그래서 이 주소들은 errors에 그대로 두었습니다. 어제(11/29 낮) 확인 때는 새 공지가 없었습니다(최근 글: 11/24 NOAA-20/21 VIIRS 처리 지연, 이미 반영).",
+    "직접 확인(12:50 WebFetch): Earthdata 공지 목록·MERRA-2 소식·CERA-20C·GES DISC 공지(api/alerts) 4곳을 모두 열었습니다. 아침 '운영자 확인 필요'(WebFetch 미승인) 항목은 이로써 해소했습니다.",
+    "Earthdata 공지 목록 최근 7일: 11/25 'NOAA-20 VIIRS Version 2 Burned Area Data Product Released'(LP DAAC) → viirs-burned-area 공지 후보(PR #43). 11/24 NOAA-20·21 VIIRS 처리 지연은 이미 사이트 VIIRS 자료에 반영됨. 11/20 글(Wiki·Jira 접근 제한, OPERA TROPO 편향, LPJ-EOSIM 공개, ASDC 정기 점검 11/23)은 7일 범위 밖이거나 사이트 자료와 무관. Terra 관측 12/1 종료(11/17)는 이미 MODIS·MISR 자료에 반영됨.",
+    "Earthdata 블로그 11/25 'Urgent Reminder: Transitioning Away from MODIS Terra in LANCE / FIRMS'는 근실시간 서비스(LANCE·FIRMS) 안내로, 이미 사이트에 있는 Terra 종료 공지와 같은 사건이라 따로 올리지 않았습니다.",
+    "MERRA-2 소식: 최신 글 2026-04-14(블로그) — 새 공지 없음. CERA-20C: 날짜 있는 공지·상태 변화 없음. GES DISC 공지: 최신 글 11/12(Sentinel-5P 처리기 전환) — 11/23 이후 새 공지 없음.",
+    "PR #42(CARRA 재처리판)는 더 이상 열려 있지 않아 pending에서 뺐습니다.",
     "감지된 변경 25곳은 모두 표시 변화(갱신 시각·조회수·접속 날짜·용량·'2 months ago')라 공지가 아닙니다."
   ]
 }
