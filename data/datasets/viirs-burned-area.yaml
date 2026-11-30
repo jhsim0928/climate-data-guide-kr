@@ -21,7 +21,7 @@ status: deprecated
 status_note: >-
   MODIS MCD64A1을 잇는 NASA 표준 연소 면적 제품으로 지금은 매달 정상 생산됩니다(2026-10-13 확인 시 2026년 8월분까지 공개).
   그러나 NOAA가 Suomi NPP 과학 자료 공급을 2026년 11월 1일 13시(UTC)에 끝낸다고 발표했고, 이 제품은 Suomi NPP 한 위성만 쓰므로 정규 생산이 곧 멈출 예정입니다.
-  과학팀은 Suomi NPP와 NOAA-20을 함께 쓰는 Collection 3을 준비 중이라고 밝혔지만, 2026-10-13 현재 NOAA-20 연소 면적 제품은 공개되지 않았습니다.
+  과학팀은 Suomi NPP와 NOAA-20을 함께 쓰는 Collection 3을 준비 중이라고 밝혔고, 2026-11-25 LP DAAC가 NOAA-20 VIIRS 단독 버전 2 연소 면적(VJ164A1, 2018년 2월~현재)을 공개했습니다.
 
 period:
   start: "2012-03"
@@ -238,6 +238,13 @@ transitions:
         url: https://lpdaac.usgs.gov/documents/2124/VNP64_User_Guide_v1.1.pdf
 
 notices:
+  - date: "2026-11-25"
+    level: info
+    title: NOAA-20 VIIRS 버전 2 연소 면적(VJ164A1) 공개
+    body: >-
+      LP DAAC가 NOAA-20 위성 VIIRS의 버전 2 연소 면적 제품 VJ164A1(전 지구 월별, 500 m, 화소별 연소 면적·품질 정보, HDF-EOS5)을 공개했습니다.
+      기간은 2018년 2월부터 최신까지입니다. Suomi NPP 공급 종료 뒤의 연소 면적이 필요하면 이 제품을 확인하세요(VNP64A1과의 연속성은 공지에 언급되지 않음).
+    source: https://www.earthdata.nasa.gov/data/alerts-outages/noaa-20-viirs-version-2-burned-area-data-product-released
   - date: "2026-11-10"
     level: info
     title: 10월 27일 VIIRS Level 0 자료 공백에 따른 처리 지연 해결 (11월 10일)
@@ -327,4 +334,4 @@ watch_urls:
   - https://www.earthdata.nasa.gov/data/alerts-outages/suomi-npp-data-product-delivery-cease-november-1-2026
   - https://www.earthdata.nasa.gov/data/alerts-outages
 
-last_verified: "2026-11-14"
+last_verified: "2026-11-30"
