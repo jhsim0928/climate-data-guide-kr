@@ -21,7 +21,7 @@ status: deprecated
 status_note: >-
   The NASA standard burned area product that continues MODIS MCD64A1, currently produced every month (on 2026-10-13 data were available through August 2026).
   However, NOAA has announced that Suomi NPP science data delivery ends at 13:00 UTC on 1 November 2026, and this product uses Suomi NPP alone, so routine production is about to stop.
-  The science team has said a Collection 3 combining Suomi NPP and NOAA-20 is planned, but as of 2026-10-13 no NOAA-20 burned area product has been released.
+  The science team has said a Collection 3 combining Suomi NPP and NOAA-20 is planned. On 2026-11-25 LP DAAC released the NOAA-20 VIIRS Version 2 Burned Area product (VJ164A1, February 2018 to present).
 
 period:
   start: "2012-03"
@@ -238,6 +238,13 @@ transitions:
         url: https://lpdaac.usgs.gov/documents/2124/VNP64_User_Guide_v1.1.pdf
 
 notices:
+  - date: "2026-11-25"
+    level: info
+    title: NOAA-20 VIIRS Version 2 Burned Area Data Product Released
+    body: >-
+      The Land Processes DAAC (LP DAAC) has released the VIIRS Version 2 Burned Area data product (VJ164A1) from the NOAA-20 satellite:
+      a global monthly product at 500 m with per-pixel burned area and quality information (HDF-EOS5), covering February 2018 to the leading edge.
+    source: https://www.earthdata.nasa.gov/data/alerts-outages/noaa-20-viirs-version-2-burned-area-data-product-released
   - date: "2026-11-10"
     level: info
     title: "VIIRS Processing Delay: Resolved (November 10, 2026)"
@@ -328,4 +335,4 @@ watch_urls:
   - https://www.earthdata.nasa.gov/data/alerts-outages/suomi-npp-data-product-delivery-cease-november-1-2026
   - https://www.earthdata.nasa.gov/data/alerts-outages
 
-last_verified: "2026-11-14"
+last_verified: "2026-11-30"
