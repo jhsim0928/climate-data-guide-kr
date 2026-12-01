@@ -1,7 +1,7 @@
 {
   "date": "2026-12-01",
   "reviewed_at": "2026-12-01T08:16:31+09:00",
-  "summary": "공지 페이지 276곳 중 33곳이 바뀌었고, 그중 NSIDC 전방 처리 일시 중단 1건(ICESat-2 해빙·VIIRS 적설 2개 자료)을 새 공지 후보로 올렸습니다.",
+  "summary": "공지 페이지 276곳 중 33곳이 바뀌었고, 새 공지 후보 3건(NSIDC 전방 처리 일시 중단: ICESat-2 해빙·VIIRS 적설, 낮 직접 확인에서 TROPOMI UPAS 3.0.1 QA 값 문제 추가)을 PR #44에 올렸습니다.",
   "watch": {
     "date": "2026-12-01",
     "checked": 276,
@@ -26,6 +26,15 @@
       "title": "NSIDC DAAC 전방 처리 일시 중단 (12월 1일 12:00 MT ~ 12월 2일 15:00 MT 재개 예정)",
       "source": "https://nsidc.org/data/vnp10a1/versions/2",
       "why": "같은 중단으로 일별 VIIRS 적설 자료 갱신이 하루가량 늦어질 수 있음"
+    },
+    {
+      "dataset": "Sentinel-5P TROPOMI",
+      "dataset_id": "tropomi",
+      "level": "warning",
+      "date": "2026-11-30",
+      "title": "UPAS 3.0.1 QA 값 문제 — O3·CLOUD(NRTI·OFFL) 임시 선별 기준 권고 (UPAS 3.0.2 12월 9일 배포 예정)",
+      "source": "https://dataspace.copernicus.eu/news/2026-11-30-sentinel-5p-o3-and-cloud-upas-301-qa-value-issue-and-temporary-filtering",
+      "why": "평소 기준(QA > 0.5)으로 거르면 자료에 빈 곳이 생겨, O3는 QA > 0.4, CLOUD는 QA > 0.5 또는 포화 플래그 기준으로 바꿔야 함(NRTI·OFFL 모두)"
     }
   ],
   "pr": {
@@ -35,7 +44,7 @@
   "pending": [
     {
       "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/44",
-      "title": "공지 후보 2026-12-01: ICESat-2 해빙 외 1건 (NSIDC 전방 처리 일시 중단)",
+      "title": "공지 후보 2026-12-01: ICESat-2 해빙 외 2건 (NSIDC 전방 처리 중단, TROPOMI QA 값 문제)",
       "opened": "2026-12-01"
     }
   ],
@@ -500,11 +509,11 @@
     }
   ],
   "notes": [
-    "운영자 확인 필요: Sentinel-5P(tropomi) 11/30 후속 공지 'Sentinel-5P O3 and CLOUD: UPAS 3.0.1 QA Value Issue and Temporary Filtering Recommendations until UPAS 3.0.2 Deployment' — GES DISC 알림 요약상 NRTI·OFFL O3는 QA 0.4, CLOUD는 QA>0.5 또는 포화 플래그 기준 권장, UPAS 3.0.2는 12월 9일 배포 예정. CDSE 원문 주소를 찾지 못하고 본문을 원문 그대로 읽지 못해 후보로 올리지 않았습니다(사이트에는 11/16 NRTI 공지만 있음). https://dataspace.copernicus.eu/news",
     "운영자 확인 필요(지난 11/21 메모 반복): smap 공지(2026-11-18)의 기간이 옛 일정(12-01~12-03)입니다. NSIDC 안내는 12-01 12:00 MT 중단, 12-02 15:00 MT 재개 예정으로 바뀌었습니다. https://nsidc.org/data/spl3smp",
-    "직접 확인: NASA Earthdata 공지 목록(https://www.earthdata.nasa.gov/data/alerts-outages) — 최근 7일 새 글은 11/24 NOAA-20·NOAA-21 VIIRS 처리 지연뿐이며 사이트 viirs-* 자료에 이미 있음. S-NPP 공급 종료 글은 11/30 '해결'로 표시만 바뀜. Terra 12/1 관측 종료는 11/19 PR #36에서 다룬 건(결합 제품 modis-albedo·modis-burned-area·modis-landcover는 여전히 운영자 확인 필요 상태). 새 공지 없음.",
-    "직접 확인: 새 공지 없음 — MERRA-2 소식(https://www.earthdata.nasa.gov/data/projects/merra-2/news, 최신 글 2026-04-14).",
-    "직접 확인: 새 공지 없음 — CERA-20C(https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/cera-20c).",
-    "직접 확인: GES DISC 알림 API — 최근 글은 AIRS 1월 이상 정리(11/30, airs에 이미 있음)와 Sentinel-5P 알림뿐, IMERG·MERRA-2·GPCP·OCO-2 관련 새 공지 없음."
+    "직접 확인(낮 12:50): Sentinel-5P 11/30 후속 공지 원문(CDSE)을 열어 확인하고 tropomi 공지 후보로 PR #44에 추가했습니다. https://dataspace.copernicus.eu/news/2026-11-30-sentinel-5p-o3-and-cloud-upas-301-qa-value-issue-and-temporary-filtering",
+    "직접 확인(낮): NASA Earthdata 공지 목록 — 최근 7일 관련 글은 11/24 NOAA-20·NOAA-21 VIIRS 처리 지연(아직 진행 중, viirs-* 자료에 이미 있음)과 11/25 NOAA-20 VIIRS v2 연소 면적 공개(viirs-burned-area에 이미 있음)뿐. 그 밖의 11/20 이후 글(Earthdata Wiki·Jira 접근 제한, OPERA TROPO, LPJ-EOSIM, ASDC 점검)은 사이트 자료와 무관. Terra 12/1 관측 종료는 PR #36에서 다룬 건. 새 공지 없음.",
+    "직접 확인(낮): 새 공지 없음 — MERRA-2 소식(최신 글 2026-04-14).",
+    "직접 확인(낮): 새 공지 없음 — CERA-20C 페이지.",
+    "직접 확인(낮): GES DISC 알림 API — 11/30 AIRS 이상 정리(airs에 이미 있음)와 Sentinel-5P QA 후속 공지(위 tropomi 후보)뿐, IMERG·MERRA-2·GPCP·OCO-2 관련 새 공지 없음."
   ]
 }
