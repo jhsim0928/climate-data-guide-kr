@@ -82,7 +82,7 @@ Robert A. Rohde
 Bruce Calvert
 Zeke Hausfather
 Status
-: open (extended)
+: final response (author comments only)
 Comment types
 – author |
 – referee |
@@ -90,32 +90,48 @@ Comment types
 – editor |
 – chief editor
 : Report abuse
-Post a comment
 Subscribe to comment alert
 'Two 2024 uncertainty estimates in the preliminary BEST-HR files: which is the intended 95% interval?'
 , Chris Hart, 09 Oct 2026
-reply
 Publisher’s note: the content of this comment was removed on 12 October 2026 since the comment was posted by mistake.
-Reply
 Citation
 : https://doi.org/
 10.5194/essd-2026-412-CC1
 'Two 2024 uncertainty estimates in the preliminary BEST-HR files: which is the intended 95% interval?'
 , Chris Hart, 09 Oct 2026
-reply
 Publisher’s note: the content of this comment was removed on 12 October 2026 since the comment was posted by mistake.
-Reply
 Citation
 : https://doi.org/
 10.5194/essd-2026-412-CC2
 'Comment on essd-2026-412'
 , Anonymous Referee #1, 10 Oct 2026
-reply
 See attachment
-Reply
 Citation
 : https://doi.org/
 10.5194/essd-2026-412-RC1
+'Comment on essd-2026-412'
+, Anonymous Referee #2, 30 Nov 2026
+This paper describes the construction of the latest version of the widely used Berkeley Earth Surface Temperature (BEST) dataset. The most substantial change in this version is the move to a 0.25-degree spatial resolution of the monthly fields.
+I feel that the dataset includes some important updates, but the paper needs a substantial revision before being accepted for publication.
+Major Comments
+The authors describe the principal motivation for this higher-resolution dataset of being useful for what are essentially climate service applications. This is described in Section 1.2. In order for this dataset to be considered for such applications i believe there needs to be a thorough quantification of the
+effective
+spatial resolution of the dataset compared to the
+nominal
+spacing of 0.25-degree. I suspect that for many periods and regions the dataset is not actually depicting temperature variation at that resolution, but rather at a scale much greater than 0.25-degree. Furthermore, the temperature data as provided are expressed as anomalies whereas for many of the applications that the authors describe as trying to reach with this dataset, actual temperature values are required. Now, the user could simply add on the climatological values, but then what happens to the effective resolution? Non-specialist data users need such information to make an informed judgement of the use of these data for their given application.
+In relation this, the results evaluation in Section 6 consists almost entirely of qualitative statements regarding how similar or different the plots look across different global temperature datasets. This needs to be a much more quantitative assessment, using a range of metrics. I note that this is a data paper and therefore such an evaluation would not strictly be required. However, as Section 6 aims to document "the characteristics of the resulting data products and compares BEST-HR to existing data sets" the evaluation needs to be done in a much more rigorous way. This is particularly the case when statements are made in the Conclusions that assert that the dataset provides "a substantial improvement in spatial detail..." and "a critical advance in local and regional-scale climate understanding". Insufficient results are currently presented to support such statements.
+There is no mention in the paper of the long-standing body of work regarding the construction of high-resolution, regional-to-continental scale climate datasets - many of which use regression-kriging. Examples include PRISM or EMDNA for the US, E-OBS for Europe, as well as regional datasets like NGDC for Scandinavia or APGD for the Alpine region. I appreciate that the authors wish to restrict consideration to global surface temperature datasets, but with the appeal made to climate services applications with BEST-HR (Section 1.2) then these regional datasets can not be neglected. Ideally evaluation would be done against them. It is also important to note that the "assessments of sub-national climate trends and extremes at the sub-national scale" described on line 87, are already using these regional datasets, and moreover they are often available at the daily resolution to permit the extremes analyses that the authors describe.
+Additional Comments
+1. In section 1.1 there are many statements made in relation to deficiencies in reanalysis datasets, without any citations or evidence included to support them. Examples:
+Line 64, "...data assimilation systems that may under-represent early-period uncertainties..."
+Line 68, "...leading to larger analysis errors"
+Line 73, "... temperature in reanalyses is derived largely from model physics constrained by other variables"
+I am not saying these are necessarily incorrect assertions, but rather they need supporting evidence.
+2. There is no constraint in the gridded data for TMAX to be greater than TMIN. Indeed, for an average of 0.1% of grid cells TMIN>TMAX, e.g. in 2025 there were 3213 such grid cells. This has been noted by another reviewer, and is a small proportion, but becomes important if these data are to be used for small-scale, regional climate applications.
+3. The authors frequently refer to BEST-HR as being a global dataset but until the 1850s TMAX and TMIN are essentially European datasets. A description of this would help users.
+Citation
+: https://doi.org/
+10.5194/essd-2026-412-RC2
 Share
 Robert A. Rohde
 Bruce Calvert
@@ -137,18 +153,18 @@ Robert A. Rohde
 Bruce Calvert
 Zeke Hausfather
 Viewed
-Total article views: 2,496
+Total article views: 2,529
 (including HTML, PDF, and XML)
 HTML
 Total
 Supplement
 BibTeX
 EndNote
-HTML: 1,561
-PDF: 798
+HTML: 1,581
+PDF: 811
 XML: 137
-Total: 2,496
-Supplement: 217
+Total: 2,529
+Supplement: 219
 BibTeX: 141
 EndNote: 124
 Views and downloads
@@ -156,9 +172,9 @@ Views and downloads
 Cumulative views and downloads
 (calculated since 01 Sep 2026)
 Viewed (geographical distribution)
-Total article views: 2,496
+Total article views: 2,529
 (including HTML, PDF, and XML)
-Thereof 2,496 with geography defined
+Thereof 2,529 with geography defined
 and 0 with unknown origin.
 Country
 Views
@@ -166,7 +182,7 @@ Total:
 HTML:
 PDF:
 XML:
-Latest update: 30 Nov 2026
+Latest update: 01 Dec 2026
 Robert A. Rohde
 CORRESPONDING AUTHOR
 robert@berkeleyearth.org
