@@ -284,6 +284,12 @@ citations:
     (for NO2, 10.5270/S5P-s4ljg54) and also cite each product's ATBD for the algorithm. If you obtained the data from GES DISC, say so.
 
 notices:
+  - date: "2026-11-30"
+    level: warning
+    title: "Sentinel-5P O3 and CLOUD: UPAS 3.0.1 QA Value Issue and Temporary Filtering Recommendations until UPAS 3.0.2 Deployment"
+    body: >-
+      In UPAS 3.0.1 the saturation flag in processing_quality_flags is set too often, lowering QA values, so the usual criterion of QA value > 0.5 can lead to gaps. The issue will be fixed with UPAS 3.0.2, foreseen to be deployed on December 9th. Until then, for O3 (NRTI and OFFL) the QA threshold can be reduced from 0.5 to 0.4; for CLOUD (NRTI and OFFL) use QA value > 0.5 or saturation flag (0x04000000) set, and the same for the CRB QA value with processing_quality_flags_crb. Some pixels may be misclassified as being of sufficient quality compared to UPAS 2.8.
+    source: https://dataspace.copernicus.eu/news/2026-11-30-sentinel-5p-o3-and-cloud-upas-301-qa-value-issue-and-temporary-filtering
   - date: "2026-11-16"
     level: warning
     title: "Sentinel-5P NRTI O3 and CLOUD Products: QA value issue following the UPAS 3.0.1 upgrade"
@@ -387,4 +393,4 @@ watch_urls:
   - https://www.tropomi.eu/data-products/level-2-products
   - https://sentiwiki.copernicus.eu/web/s5p-products
 
-last_verified: "2026-11-19"
+last_verified: "2026-12-01"
