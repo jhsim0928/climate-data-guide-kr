@@ -1,7 +1,7 @@
 {
   "date": "2026-12-02",
-  "reviewed_at": "2026-12-02T08:16:51+09:00",
-  "summary": "공지 페이지 276곳 중 29곳이 바뀌었으나 모두 날짜·뉴스 목록 변화이거나 감시 자료와 무관해 새 공지 후보는 없습니다. 오늘은 웹 열기 권한이 막혀 NASA Earthdata·MERRA-2·CERA-20C·GES DISC 직접 확인을 하지 못했습니다.",
+  "reviewed_at": "2026-12-02T12:53:54+09:00",
+  "summary": "공지 페이지 276곳 중 29곳이 바뀌었으나 모두 날짜·뉴스 목록 변화이거나 감시 자료와 무관해 새 공지 후보는 없습니다. 낮 직접 확인(NASA Earthdata·MERRA-2·CERA-20C·GES DISC)에서도 새 공지는 없었습니다.",
   "watch": {
     "date": "2026-12-02",
     "checked": 276,
@@ -241,15 +241,6 @@
       "last_ok": null
     },
     {
-      "url": "https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/cera-20c",
-      "datasets": [
-        "cera20c"
-      ],
-      "error": "HTTP 401 / HTTP 401 (브라우저)",
-      "fails": 57,
-      "last_ok": null
-    },
-    {
       "url": "https://land.copernicus.eu/en/production-updates",
       "datasets": [
         "cgls-lai"
@@ -345,22 +336,6 @@
       "last_ok": null
     },
     {
-      "url": "https://www.earthdata.nasa.gov/data/alerts-outages",
-      "datasets": [
-        "gldas",
-        "imerg",
-        "modis-albedo",
-        "modis-burned-area",
-        "modis-landcover",
-        "modis-snow",
-        "viirs-albedo",
-        "viirs-burned-area"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 57,
-      "last_ok": null
-    },
-    {
       "url": "https://oceancolor.gsfc.nasa.gov/data/reprocessing/",
       "datasets": [
         "goci",
@@ -378,15 +353,6 @@
       ],
       "error": "HTTP 404 / HTTP 404 (브라우저)",
       "fails": 50,
-      "last_ok": null
-    },
-    {
-      "url": "https://www.earthdata.nasa.gov/data/projects/merra-2/news",
-      "datasets": [
-        "merra2"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 57,
       "last_ok": null
     },
     {
@@ -539,8 +505,11 @@
     }
   ],
   "notes": [
-    "운영자 확인 필요: 오늘 점검에서 웹 열기(WebFetch) 권한 요청에 응답이 없어 직접 확인 주소를 열지 못했습니다 — https://www.earthdata.nasa.gov/data/alerts-outages (VIIRS·MODIS·GLDAS·IMERG 등), https://www.earthdata.nasa.gov/data/projects/merra-2/news , https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/cera-20c , https://disc.gsfc.nasa.gov/api/alerts?page=1&size=10 . 이 주소들은 errors에 그대로 남겼습니다.",
-    "운영자 확인 필요(이어짐): NOAA-20·NOAA-21 VIIRS 처리 지연(11/24) 해소 여부를 오늘 확인하지 못했습니다.",
+    "직접 확인: 새 공지 없음 (12:50 낮 확인, 4곳 모두 WebFetch로 열림)",
+    "직접 확인 — Earthdata 공지 목록(https://www.earthdata.nasa.gov/data/alerts-outages): 최근 7일 글은 'NOAA-20 VIIRS Version 2 Burned Area Data Product Released'(11/25, viirs-burned-area에 이미 공지)와 'Urgent Reminder: Transitioning Away from MODIS Terra in LANCE/FIRMS' 블로그 2건(11/25, 이미 사이트에 있는 Terra 관측 종료 공지(11/17)의 재안내, LANCE·FIRMS 근실시간 서비스 대상)뿐입니다. 'JPSS1/NOAA-20 AND JPSS2/NOAA-21 VIIRS processing delays from November 19, 2026'(11/24)은 여전히 해소일 TBD로 진행 중이며 VIIRS 자료에 이미 공지되어 있습니다. GLDAS·IMERG·MERRA-2·GPCP·GES DISC 관련 새 글은 없습니다.",
+    "직접 확인 — MERRA-2 소식(https://www.earthdata.nasa.gov/data/projects/merra-2/news): 최신 글이 2026-04-14 블로그로, 새 공지 없음.",
+    "직접 확인 — CERA-20C(https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/cera-20c): 공지·상태 변경 문구 없음.",
+    "직접 확인 — GES DISC 공지(https://disc.gsfc.nasa.gov/api/alerts?page=1&size=40): 최신 글이 11/12(Sentinel-5P 처리기 교체)로, 11/25 이후 새 공지 없음.",
     "운영자 확인 필요(지난 메모 반복): smap 공지(2026-11-18)의 기간이 옛 일정(12-01~12-03)입니다. NSIDC 안내는 12-01 12:00 MT 중단, 12-02 15:00 MT 재개 예정으로 바뀌었습니다. https://nsidc.org/data/spl3smp",
     "watch_urls 교체 제안은 이번에 찾지 못했습니다(웹 열기 불가). 7일 넘게 실패 중인 주소: CALIPSO·MISR(ASDC), GIMMS NDVI, GK2A, OB.DAAC, GOSAT(NIES), TROPOMI, Earthdata 카탈로그 주소들, AWI(CryoSat-2·CS2SMOS), 코페르니쿠스 육상(SSL 오류), PO.DAAC(접속 시간 초과)."
   ]
