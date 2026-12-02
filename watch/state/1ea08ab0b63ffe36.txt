@@ -52,6 +52,10 @@ Opening Date
 Last Update
 Status
 Description
+HC_MOD_26336
+Note
+Data loss due to failsafe mechanism test on Terra MODIS nadir door
+<h1>Data loss due to failsafe mechanism test on Terra MODIS nadir door</h1><p style="font-size: 16px;">On 11/30/2026 (2026/334) between 14:25 and 15:20 UTC, MCST ran a test of a failsafe mechanism on the Terra MODIS nadir door. During the test, the nadir door was closed, and no Earth view images were acquired. The impacted granules are 2026/334/14:25 - 15:15 (inclusive).</p><br><br><br>
 HC_MOD_26323
 Note
 New Terra Observations to Cease on December 1, 2026
@@ -132,26 +136,26 @@ HC_MOD_23226
 Note
 LOOps (Light-Out-Operations)
 Flight Operation Team (FOT) transitioned fully to Light-Out-Operations (LOOps) on July 7th 2023 at 6am EDT following successful testing and Ops Readiness Review. In the LOOps configuration there will not be an on-console engineer working the 12-hour night shift (6pm-6am), but instead system support engineers will be on call during lights out period to respond to red limit alarms as needed. FOT will no longer attempt to fill science data gaps via Solid State Recorder replays so additional data losses and larger data gaps are expected, though estimated data capture is expected to remain above mission data capture guideline of 95%. The examples below show one of the impacted days for TERRA and AQUA. <br><br>A list of TERRA MODIS LOOps Events can be found here: <a href="https://landweb.modaps.eosdis.nasa.gov/displayissue?id=212">TERRA MODIS LOOPs</a <br> <br>A list of AQUA MODIS LOOps Events can be found here: <a href="https://landweb.modaps.eosdis.nasa.gov/displayissue?id=226">AQUA MODIS LOOPs</a><br><br>
-HC_MOD_23195
-Note
-2023/195 data loss
-On July 14th, 2023 (2023/195), a partial granule data loss occurred for TERRA MODIS (C61) during a day-time orbit over North America and western South America. The impacted granules are Day-time: 2023/195/16:55-17:10 (inclusive), 15:20, 15:25. The data loss occurred due to corrupt level 0 data. The image below shows the Day-time L1B global browse for 2023/195 where the missing data occurred<br><br><br>
-HC_MOD_23189
-Note
-2023/189 data loss
-On July 8th, 2023 (2023/189), a data loss occurred for TERRA MODIS (C61) during a day-time orbit over Northern South America and southeast Asia/western Australia. The impacted granules are 2023/189/01:15 â 01:30 (inclusive). The data loss occurred due to bad telemetry data. The image below shows the L1B global browse for 2023/189 where the missing data occurred<br><br><br>
 HC_MOD_23196
 Note
 2023/196 data loss
 On July 15th, 2023 (2023/196), a partial and full granule data loss occurred for TERRA MODIS (C61) during a day-time and night-time orbit over North/South America and Eastern Africa. The impacted granules are Day-time: 2023/196/14:15-14:30 (inclusive), 07:55, 08:05, 06:20, Night-time: 01:45-0215 (inclusive), Both-time: 06:30. The data loss occurred due to corrupt level 0 data. The image below shows the Day-time L1B global browse for 2023/196 where the missing data occurred<br><br><br>
+HC_MOD_23189
+Note
+2023/189 data loss
+On July 8th, 2023 (2023/189), a data loss occurred for TERRA MODIS (C61) during a day-time orbit over Northern South America and southeast Asia/western Australia. The impacted granules are 2023/189/01:15 â 01:30 (inclusive). The data loss occurred due to bad telemetry data. The image below shows the L1B global browse for 2023/189 where the missing data occurred<br><br><br>
+HC_MOD_23195
+Note
+2023/195 data loss
+On July 14th, 2023 (2023/195), a partial granule data loss occurred for TERRA MODIS (C61) during a day-time orbit over North America and western South America. The impacted granules are Day-time: 2023/195/16:55-17:10 (inclusive), 15:20, 15:25. The data loss occurred due to corrupt level 0 data. The image below shows the Day-time L1B global browse for 2023/195 where the missing data occurred<br><br><br>
 HC_MOD_23181
 Note
 2023.181 data loss
 On June 30th, 2023 (2023/181), a data loss occurred for TERRA MODIS (C61) during a night-time orbit over Northern South America and southeast Asia/western Australia. The impacted granules are 2023/181/01:45 and 2023/181/14:31:40 - 15:21:13 (inclusive). ATC dumped data on a deleted contact and the continuity report didn't show data loss until after the end of the next contact (16:00:00 - 16:18:00). LRS data is fully recovered and some ASTER. However MODIS and MISR are unrecoverable. The image below shows the L1B global browse for 2023/181 where the missing data occurred<br><br><br>
-HC_MOD_23061
+HC_MOD_23062
 Note
-Terra Data Loss 2023.061 (03.02.23)
-On March 2nd, 2023 (2023/061), a data loss occurred for TERRA MODIS (C61) during a nighttime orbit over Northern Central Pacific Ocean. The impacted granules are from 2023/061/08:23:41 - 061/08:36:19 inclusive. During the TDRSS contact with TDE (061/09:15:59 - 09:26:59z), the OCE ran a PBFLEX for 6 minutes. No K-Band RF was being received from White Sands. The OCE ran a PBSTOP and called White Sands to troubleshoot the issue. White Sand conducted a chain failover, but the K-Band lock was still not established. The OCE ran replays of MODIS and MISR, followed by another PBFLEX of 6 minutes. Data gaps appeared in the continuity report for MODIS. The DB community was notified to see if the MODIS data could be recovered, but their attempts were unsuccessful. The image below shows the L1B global browse for 2023/061 where the missing data occurs.
+Terra Data Loss 2023.062 (03.03.23)
+On March 3rd, 2023 (2023/062), a data loss occurred for TERRA MODIS (C61) during a daytime orbit over Central Asia. The impacted granules are from 2023/062/02:31:40 - 062/03:34:02 inclusive. During the TDRSS contact with TDE (062/03:36:00 - 03:52:43z), a high CADU delta occurred after the automated playback. The OCE ran a LAST_MODIS replay followed by an ALL_MODIS replay in an attempt to recover the MODIS data. Data gaps appeared in the continuity report for MODIS. The DB community was notified to see if the MODIS data could be recovered, and they were able to make a partial recovery. The image below shows the L1B global browse for 2023/062 where the missing data occurs.
 TM_MOD28_23160
 Note
 MxD28C3 Storage Values Discrepency
@@ -160,18 +164,18 @@ HC_MOD_23007
 Note
 Terra Data Loss 2023.007 (01.07.23)
 On January 7th, 2023 (2023/007), a data loss occurred for TERRA MODIS (C61) during a nighttime orbit over Eastern Australia and Eastern Asia. The impacted granules are from 2023/007/09:06:40 - 007/12:40:11 inclusive. During the TDRSS contact with TDS, no S-band telemetry was being received. White Sands reported they were experiencing equipment problems and there was no chance of recovery for the contact. Despite series of data recovery attempts, the data recoveries were unsuccessful. On the scheduled contact with TDW (007/13:42:00 - 14:00:00z), the MISR buffer was disabled at AOS and was re-enabled through the PBFLEX procedure. Automation was re-enabled at 13:58:09z. A DB request was sent out for the MODIS data, and a partial recovery of the data was made. The image below shows the L1B global browse for 2023/007 where the missing data occurs.
-HC_MOD_23062
+HC_MOD_23061
 Note
-Terra Data Loss 2023.062 (03.03.23)
-On March 3rd, 2023 (2023/062), a data loss occurred for TERRA MODIS (C61) during a daytime orbit over Central Asia. The impacted granules are from 2023/062/02:31:40 - 062/03:34:02 inclusive. During the TDRSS contact with TDE (062/03:36:00 - 03:52:43z), a high CADU delta occurred after the automated playback. The OCE ran a LAST_MODIS replay followed by an ALL_MODIS replay in an attempt to recover the MODIS data. Data gaps appeared in the continuity report for MODIS. The DB community was notified to see if the MODIS data could be recovered, and they were able to make a partial recovery. The image below shows the L1B global browse for 2023/062 where the missing data occurs.
-TM_MOD_22336
-Note
-Terra Data Loss 2022.336 (12.02.22)
-On December 2nd, 2022 (2023/336), a data loss occurred for TERRA MODIS (C61) during a daytime orbit over the Eastern Hemisphere. The impacted granules are from 336/02:38:04 to 336/ 03:30:12 inclusive. Automation was disabled on the previous MODIS contact due to contact length and playback duration. After a further investigation, it was discovered that the upconverter failed to turn on, and only the lock-up region for MODIS was captured during the contact. A DB request was sent out to see if the MODIS data could be recovered, and one of the DB sites was able to make a partial MODIS recovery. The remaining data is not recoverable. The image below shows the L1B global browse for 2022/336 where the missing data occurs.
+Terra Data Loss 2023.061 (03.02.23)
+On March 2nd, 2023 (2023/061), a data loss occurred for TERRA MODIS (C61) during a nighttime orbit over Northern Central Pacific Ocean. The impacted granules are from 2023/061/08:23:41 - 061/08:36:19 inclusive. During the TDRSS contact with TDE (061/09:15:59 - 09:26:59z), the OCE ran a PBFLEX for 6 minutes. No K-Band RF was being received from White Sands. The OCE ran a PBSTOP and called White Sands to troubleshoot the issue. White Sand conducted a chain failover, but the K-Band lock was still not established. The OCE ran replays of MODIS and MISR, followed by another PBFLEX of 6 minutes. Data gaps appeared in the continuity report for MODIS. The DB community was notified to see if the MODIS data could be recovered, but their attempts were unsuccessful. The image below shows the L1B global browse for 2023/061 where the missing data occurs.
 TM_MOD_22353
 Note
 Terra Data Loss 2022.353 (12.19.22)
 On December 19th, 2022 (2022/353), a data loss occurred for TERRA MODIS (C61) during a daytime orbit over Europe and Western Africa. The impacted granules are from 2022/ 353/09:35:39 to 353/10:10:34 inclusive. Automation was disabled on the previous MODIS contact due to contact length and playback duration. After a further investigation, it was discovered that the upconverter failed to turn on, and only the lock-up region for MODIS was captured during the contact. A DB request was sent out to see if the MODIS data could be recovered, and one of the DB sites was able to make a partial MODIS recovery. The remaining data is not recoverable. The image below shows the L1B global browse for 2022/353 where the missing data occurs.
+TM_MOD_22336
+Note
+Terra Data Loss 2022.336 (12.02.22)
+On December 2nd, 2022 (2023/336), a data loss occurred for TERRA MODIS (C61) during a daytime orbit over the Eastern Hemisphere. The impacted granules are from 336/02:38:04 to 336/ 03:30:12 inclusive. Automation was disabled on the previous MODIS contact due to contact length and playback duration. After a further investigation, it was discovered that the upconverter failed to turn on, and only the lock-up region for MODIS was captured during the contact. A DB request was sent out to see if the MODIS data could be recovered, and one of the DB sites was able to make a partial MODIS recovery. The remaining data is not recoverable. The image below shows the L1B global browse for 2022/336 where the missing data occurs.
 TM_MOD_23036
 Note
 Data loss 2023.036 (02.05.23)
