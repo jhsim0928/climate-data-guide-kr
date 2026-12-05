@@ -241,6 +241,14 @@ citations:
     Copernicus Marine recommends the sentence "This study has been conducted using E.U. Copernicus Marine Service Information;" followed by the DOI links of all products used.
 
 notices:
+  - date: "2026-12-03"
+    level: warning
+    title: "[OC-1138] OCEANCOLOUR_(ATLGLO)_BGC_(L3|L4)_MY - degraded data from 2022 to 2025"
+    body: >-
+      For dates between 2022 and 2025 included, chlorophyll-a concentration data in olci-300m datasets was using the wrong chl-a algorithm.
+      These dates are therefore inconsistent with the rest of the time series. Copernicus Marine is recomputing and reuploading the correct versions
+      (affected: cmems_obs-oc_glo_bgc-plankton_my_l3-olci-300m_P1D and cmems_obs-oc_glo_bgc-plankton_my_l4-olci-300m_P1M; status: in progress).
+    source: https://marine.copernicus.eu/user-corner/user-notification-service
   - date: "2026-11-24"
     level: warning
     title: "[MDSOP-432] Temporary unavailability of the SUBSET service for selected datasets (MY L3 multi-4km daily plankton, L4 OLCI 300 m monthly plankton)"
@@ -346,4 +354,4 @@ watch_urls:
   - https://marine.copernicus.eu/user-corner/product-roadmap/transition-information?product=OCEANCOLOUR_GLO_BGC_L4_MY_009_104
   - https://marine.copernicus.eu/user-corner/product-roadmap/transition-information?product=OCEANCOLOUR_GLO_BGC_L3_NRT_009_101
 
-last_verified: "2026-11-26"
+last_verified: "2026-12-05"
