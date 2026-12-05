@@ -277,6 +277,12 @@ citations:
     알고리즘은 각 제품의 ATBD를 함께 밝히세요. GES DISC에서 받았다면 GES DISC 컬렉션을 경유했다고 적는 것이 좋습니다.
 
 notices:
+  - date: "2026-11-30"
+    level: warning
+    title: "UPAS 3.0.1 QA 값 문제 — O3·CLOUD(NRTI·OFFL) 임시 선별 기준 권고 (UPAS 3.0.2 12월 9일 배포 예정)"
+    body: >-
+      ESA는 UPAS 3.0.1에서 포화 플래그(processing_quality_flags)가 너무 자주 켜져 QA 값이 낮아지고, 평소 기준(QA 값 > 0.5)을 쓰면 자료에 빈 곳이 생길 수 있다고 알렸습니다. UPAS 3.0.2(12월 9일 배포 예정)까지 O3(NRTI·OFFL)는 QA 기준을 0.4로 낮추고, CLOUD(NRTI·OFFL)는 "QA 값 > 0.5 또는 포화 플래그(0x04000000) 켜짐"을 기준으로 쓰라고 권고했습니다(CRB QA 값은 processing_quality_flags_crb로 같은 방법). 이 경우 UPAS 2.8보다 일부 화소가 품질 충분으로 잘못 분류될 수 있습니다.
+    source: https://dataspace.copernicus.eu/news/2026-11-30-sentinel-5p-o3-and-cloud-upas-301-qa-value-issue-and-temporary-filtering
   - date: "2026-11-16"
     level: warning
     title: "UPAS 3.0.1 교체 뒤 NRTI O3·CLOUD 산출물 QA 값 문제 — NRTI O3는 QA 0.4 기준 권장"
@@ -375,4 +381,4 @@ watch_urls:
   - https://www.tropomi.eu/data-products/level-2-products
   - https://sentiwiki.copernicus.eu/web/s5p-products
 
-last_verified: "2026-11-19"
+last_verified: "2026-12-01"
