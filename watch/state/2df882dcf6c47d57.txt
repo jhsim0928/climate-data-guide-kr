@@ -1,0 +1,349 @@
+# https://www.earthdata.nasa.gov/data/catalog/lpcloud-vnp21a1d-002
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V002 | NASA Earthdata
+Terra satellite observations ceased on December 1, 2026
+Read the data alert
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V002
+VNP21A1D
+Version
+https://doi.org/10.5067/VIIRS/VNP21A1D.002
+Citation
+Center/Project
+Land Processes DAAC (LP DAAC)
+Data at a Glance
+Cloud Enabled Dataset
+CMR Concept ID:
+c2545314555-lpcloud
+Share
+Facebook
+Data Format
+HDF-EOS5
+Dataset Size
+977.7 KB, 1.8 TB
+Spatial Extent
+N: 90
+S: -90
+E: 180
+W: -180
+Spatial Resolution
+1000 Meters x 1000 Meters
+Location
+GLOBAL
+Temporal Extent
+2012-01-17 to 2026-11-02
+Temporal Resolution
+1 Day
+Coordinate System
+CARTESIAN
+Granule Spatial Representation
+GEODETIC
+User Guide
+Description
+The delivery of all Suomi National Polar-orbiting Partnership (Suomi NPP) VIIRS science data products
+ceased on November 2, 2026 (2026/306)
+. Data users are encouraged to transition to the equivalent
+VJ221A1D
+(primary) or
+VJ121A1D
+(secondary) data products.
+The NASA/NOAA Suomi National Polar-orbiting Partnership (Suomi NPP) Visible Infrared Imaging Radiometer Suite (VIIRS) Land Surface Temperature and Emissivity (LST&E) Day Version 2 product (VNP21A1D) is compiled daily from daytime Level 2 Gridded (L2G) intermediate products.
+The L2G process maps the daily
+VNP21
+swath granules onto a sinusoidal MODIS grid and stores all observations overlapping a gridded cell for a given day. The VNP21A1 algorithm sorts through all these observations for each cell and estimates the final LST value as an average from all cloud-free observations that have good LST accuracies. The daytime average is weighted by the observation coverage for that cell. Only observations having observation coverage more than a certain threshold (15%) are considered for this averaging. The 1 kilometer dataset is derived through resampling the native 750 meter VIIRS resolution in the input product.
+The VNP21A1D product is developed synergistically with the Moderate Resolution Imaging Spectroradiometer (MODIS) LST&E Version 6.1 product
+(MOD21A1D)
+using the same input atmospheric products and algorithmic approach. The overall objective for NASA VIIRS products is to ensure the algorithms and products are compatible with the MODIS Terra and Aqua algorithms to promote the continuity of the Earth Observation System (EOS) mission. Additional details regarding the method used to create this Level 3 (L3) product are available in the Algorithm Theoretical Basis Document (ATBD).
+The VNP21A1D product contains seven Science Datasets (SDS) variables: LST, quality control, emissivity for bands M14, M15, and M16, view zenith angle, and time of observation. A low-resolution browse image for LST is also available for each VNP21A1D granule.
+Known Issues
+Users of VIIRS and MODIS LST products may notice an increase in occurrences of extreme high temperature outliers in the unfiltered VNP21 and MxD21 products compared to the heritage MxD11 LST products. This can occur especially over desert regions like the Sahara where undetected cloud and dust can negatively impact MxD11, MxD21, and VNP21 retrieval algorithms.
+In the MxD11 LST products, these contaminated pixels are flagged in the algorithm and set to fill values in the output products based on differences in the band 32 and band 31 radiances used in the generalized split window algorithm. In the VNP21 and MxD21 LST products, values for the contaminated pixels are retained in the output products (and may result in overestimated temperatures), and users need to apply Quality Control (QC) filtering and other error analyses for filtering out bad values. High temperature outlier thresholds are not employed in VNP21 and MxD21 since it would potentially remove naturally occurring hot surface targets such as fires and lava flows.
+High atmospheric aerosol optical depth (AOD) caused by vast dust outbreaks in the Sahara and other deserts highlighted in the example documentation are the primary reason for high outlier surface temperature values (and corresponding low emissivity values) in the VNP21 and MxD21 LST products. Future versions of the VNP21 and MxD21 products will include a dust flag from the MODIS aerosol product and/or brightness temperature look up tables to filter out contaminated dust pixels. It should be noted that in the MxD11B day/night algorithm products, more advanced cloud filtering is employed in the multi-day products based on a temporal analysis of historical LST over cloudy areas. This may result in more stringent filtering of dust contaminated pixels in these products.
+To mitigate the impact of dust in the VNP21 and MxD21 products, the science team recommends using a combination of the existing QC bits, emissivity values, and estimated product errors, to confidently remove bad pixels from analysis.
+For complete information about known issues please refer to the
+MODIS/VIIRS Land Quality Assessment website
+Version Description
+The following modifications and enhancements were implemented for Suomi NPP Version 2 land surface temperature and emissivity data products: (1) Improved calibration algorithm and coefficients for entire Suomi NPP mission, (2) Improved geolocation accuracy and applied updates to fix outliers around maneuver periods, (3) Corrected the aerosol quantity flag (low, average, high) mainly over brighter surfaces in the mid- to high-latitudes such as desert and tropical vegetation areas. This has an impact on the retrieval of other downstream data products such as VNP13 Vegetation Indices and VNP43 Bidirectional Reflectance Distribution Function (BRDF)/Albedo, (4) Improved cloud mask input product for corrections along coastlines and artifacts from use of coarse resolution climatology data, (5) Replaced the land/water mask input product with the eight-class land/water mask from the VNP03 geolocation product that better aligns with MODIS, (6) Replaced MERRA2 inputs with GEOS5, (7) Included inland water body pixels to allow for LST retrieval over these areas, and (8) Introduced daily, 8-day, and monthly LST CMG products. Further details can be found in the VIIRS Land V2 Changes document (
+https://landweb.modaps.eosdis.nasa.gov/data/userguide/VIIRS_Land_C2_Cha…
+Product Summary
+Platforms
+Suomi-NPP
+Instruments
+VIIRS
+Projects
+NPP-JPSS
+Spatial Extent
+N: 90
+S: -90
+E: 180
+W: -180
+Spatial Resolution
+1000 Meters x 1000 Meters
+Spatial Reference System(s)
+VIIRS Sinusoidal Tiling System
+Location
+GLOBAL
+Coordinate System
+CARTESIAN
+Granule Spatial Representation
+GEODETIC
+Temporal Extent
+2012-01-17 to 2026-11-02
+Temporal Resolution
+1 Day
+Data Partner
+Land Science Investigator-led Processing System, Terrestrial Information Systems Laboratory, Earth Sciences Division, Sciences and Exploration Directorate, Goddard Space Flight Center, NASA (NASA/GSFC/SED/ESD/TISL/LandSIPS)
+Land Processes Distributed Active Archive Center (LP DAAC)
+Concept ID
+C2545314555-LPCLOUD
+Data State
+COMPLETE
+Number of Files/Granules
+Processing Level
+Published
+Updated
+Science Keywords
+Emissivity
+Land Surface Temperature
+Standard Product
+Citation
+Citation is critically important for dataset documentation and discovery. This dataset is openly shared, without restriction, in accordance with the
+EOSDIS Data Use and Citation Guidance
+Copy Citation
+Select a Citation Style:
+BibTeX
+Chicago
+Citation Copied
+Hulley, Glynn, & Hook, Simon. (2023). VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V002 [Data set]. NASA Land Processes Distributed Active Archive Center. https://doi.org/10.5067/VIIRS/VNP21A1D.002
+Date Accessed: 2026-12-06
+@misc{Hulley_Hook_2023,
+title={VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V002},
+url={https://www.earthdata.nasa.gov/data/catalog/lpcloud-vnp21a1d-002},
+DOI={10.5067/VIIRS/VNP21A1D.002},
+publisher={NASA Land Processes Distributed Active Archive Center},
+author={Hulley, Glynn and Hook, Simon},
+year={2023},
+Hulley, Glynn, and Simon Hook. “VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V002.” NASA Land Processes Distributed Active Archive Center, 2023. doi:10.5067/VIIRS/VNP21A1D.002.
+Date Accessed: 2026-12-06
+Hulley, Glynn, and Simon Hook. “VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V002.” NASA Land Processes Distributed Active Archive Center, 2023, https://doi.org/10.5067/VIIRS/VNP21A1D.002.
+Date Accessed: 2026-12-06
+File Naming Convention
+VNP21A1D.A2025223.h07v06.002.2025227202029.h5
+The file name begins with the Product Short Name (VNP21A1D) followed by the Julian Date of Acquisition formatted as AYYYYDDD (A2025223), the Tile Identifier which is horizontal tile and vertical tile provided as hXXvYY (h07v06), the Version of the data collection (002), the Julian Date and Time of Production designated as YYYYDDDHHMMSS (2025227202029), and the Data Format (h5).
+Get Help
+QUESTIONS & SUPPORT
+Have a question?
+Get help with NASA Earth science data, datasets, tools, services, and metadata on the Earthdata Forum. Experienced staff in the data user community review and answer questions.
+Get help on Earthdata Forum
+Earthdata
+Forum
+Documents
+USER'S GUIDE
+The technical information in the User's Guide enables users to interpret and use the data products.
+ALGORITHM THEORETICAL BASIS DOCUMENT (ATBD)
+The ATBD provides physical theory and mathematical procedures for the calculations used to produce the data products.
+PRODUCT QUALITY ASSESSMENT
+The LDOPE Land Product Quality Assessment website provides known issues, maneuvers, and product quality of the land products.
+SCIENCE DATA PRODUCT VALIDATION
+Validation at stage 1 has been achieved for the VIIRS Land Surface Temperature and Emissivity product suite.
+Further details regarding VIIRS product validation and maturity status are available from VIIRS Land Product Quality Assessment site.
+GENERAL DOCUMENTATION
+The File Specification provides a description of the product file including scientific Data Sets and their attributes.
+Dataset Resources
+View All Learning Resources
+View All News & Events
+Filters
+No Results
+Items
+Get Help
+QUESTIONS & SUPPORT
+Have a question?
+Get help with NASA Earth science data, datasets, tools, services, and metadata on the Earthdata Forum. Experienced staff in the data user community review and answer questions.
+Get help on Earthdata Forum
+Earthdata
+Forum
+Publications Citing This Dataset
+Filters
+Title
+Authors
+Year
+Sort ascending
+Referenced Datasets
+Soil information and soil property maps for the Kurdistan region, Dohuk
+Bellat, Mathias, Zebari, Mjahid, Glissmann, Benjamin, Rentschler, Tobias, Sconzo, Paola, Kakhani, Nafiseh, Taghizadeh-Mehrjardi, Ruhollah, Kohsravani, Pegah, Brifkany, Bekas, Pfalzner, Peter, Scholten, Thomas
+MODIS/Terra Vegetation Indices Monthly L3 Global 1km SIN Grid V006
+MODIS/Terra Vegetation Indices Monthly L3 Global 1km SIN Grid V061
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V001
+MODIS/Terra Land Surface Temperature/Emissivity 8-Day L3 Global 1km SIN Grid V061
+MODIS/Terra Land Surface Temperature/Emissivity 8-Day L3 Global 1km SIN Grid V006
+MODIS/Terra Vegetation Indices 16-Day L3 Global 250m SIN Grid V061
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V002
+MODIS/Terra Surface Reflectance 8-Day L3 Global 250m SIN Grid V006
+MODIS/Terra Vegetation Indices 16-Day L3 Global 250m SIN Grid V006
+MODIS/Terra Surface Reflectance 8-Day L3 Global 250m SIN Grid V061
+VegET evapotranspiration for Africa: Continental-scale simulation, multi-product evaluation, and drought assessment
+Akpoti, Komlavi, Velpuri, Naga Manohar, Leh, Mansoor, Kagone, Stefanie, Mekonnen, Kirubel, Owusu, Afua, Tadesse, Mulugeta, Prabhath, Paranamana Thilina, Madushanka, Lahiru, Perera, Tharindu, Parrish, Gabriel E.L., Nangia, Vinay, Sy, Souleymane, Bliefernicht, Jan, Guug, Samuel, Seid, Abdulkarim H., Senay, Gabriel B.
+MODIS/Terra Vegetation Indices 16-Day L3 Global 250m SIN Grid V061
+MODIS/Terra Vegetation Indices 16-Day L3 Global 250m SIN Grid V006
+MODIS/Terra Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid V061
+MODIS/Terra Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid V006
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V001
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V002
+From Remote Sensing to Multiple Time-Horizons Forecasts: Transformers
+Adil, Muhammad, Clemins, Patrick J., Schroth, Andrew W., Oikonomou, Panagiotis D., Rizzo, Donna M., Isles, Peter D. F., Zhang, Xiaohan, Hannoun, Kareem I., Turnbull, Scott, Beckage, Noah B., Zia, Asim, Wshah, Safwan
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V001
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V002
+A novel land surface temperature reconstruction method and its application for downscaling surface soil moisture with machine learning
+Gungor Sahin, Onur, Gunduz, Orhan
+VIIRS/NPP Vegetation Indices 16-Day L3 Global 1km SIN Grid V001
+MODIS/Terra Land Surface Temperature/Emissivity 5-Min L2 Swath 1km V061
+MODIS/Terra Land Surface Temperature/Emissivity 5-Min L2 Swath 1km V006
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V001
+SMAP L3 Radar/Radiometer Global Daily 9 km EASE-Grid Soil Moisture V003
+SMAP L4 9 km EASE-Grid Surface and Root Zone Soil Moisture Analysis Update V003
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V002
+SMAP/Sentinel-1 L2 Radiometer/Radar 30-Second Scene 3 km EASE-Grid Soil Moisture V002
+VIIRS/NPP Vegetation Indices 16-Day L3 Global 1km SIN Grid V002
+Comprehensive Analysis of Current 1-km Land Surface Temperature Products in Sparsely Vegetated Area: T-Based Evaluation, Thermal Anisotropy, and Joint Application
+Na, Qiang, Li, Hua, Cao, Biao, Qin, Boxiong, Zheng, Limeng, Bian, Zunjian, Du, Yongming, Xiao, Qing, Liu, Qinhuo
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V001
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V002
+Prediction of Land Surface Temperature Considering Future Land Use
+Tian, Lei, Tao, Yu, Li, Mingyang, Qian, Chunhua, Li, Tao, Wu, Yi, Ren, Fang
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V001
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V002
+Intrinsic dimensionality as a metric for the impact of mission design parameters
+CawseNicholson, K., Raiho, A. M., Thompson, D. R., Hulley, G. C., Miller, C. E., Miner, K. R., Poulter, B., Schimel, D., Schneider, F. D., Townsend, P. A., Zareh, S. K.
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V001
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V002
+VIIRS/NPP BRDF/Albedo Nadir BRDF-Adjusted Ref Daily L3 Global 500m SIN Grid V001
+VIIRS/NPP BRDF/Albedo Nadir BRDF-Adjusted Ref Daily L3 Global 500m SIN Grid V002
+A global historical twice-daily (daytime and nighttime) land surface temperature dataset produced by AVHRR observations from 1981 to 2005
+Li, Jia-Hao, Li, Zhao-Liang, Liu, Xiangyang, Duan, Si-Bo
+MODIS/Terra+Aqua Land Cover Type Yearly L3 Global 500m SIN Grid V061
+MODIS/Terra+Aqua Land Cover Type Yearly L3 Global 500m SIN Grid V006
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Night V001
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V001
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Night V002
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V002
+MERRA-2 tavg1_2d_slv_Nx: 2d,1-Hourly,Time-Averaged,Single-Level,Assimilation,Single-Level Diagnostics 0.625 x 0.5 degree V5.12.4 (M2T1NXSLV)
+A physics-based algorithm for the simultaneous retrieval of land surface temperature and emissivity from VIIRS thermal infrared data
+Islam, Tanvir, Hulley, Glynn C., Malakar, Nabin K., Radocinski, Robert G., Guillevic, Pierre C., Hook, Simon J.
+MODIS/Terra Land Surface Temperature/3-Band Emissivity 8-Day L3 Global 1km SIN Grid V061
+MODIS/Terra Land Surface Temperature/3-Band Emissivity Daily L3 Global 1km SIN Grid Day V006
+MODIS/Aqua Land Surface Temperature/Emissivity Daily L3 Global 0.05Deg CMG V006
+MODIS/Aqua Land Surface Temperature/3-Band Emissivity 5-Min L2 1km V006
+MODIS/Aqua Land Surface Temperature/3-Band Emissivity 8-Day L3 Global 1km SIN Grid V006
+MODIS/Terra Land Surface Temperature/Emissivity 8-Day L3 Global 6km SIN Grid V006
+MODIS/Aqua Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid V061
+ASTER Global Emissivity Dataset, Monthly, 0.05 deg, HDF5
+MODIS/Aqua Land Surface Temperature/Emissivity Daily L3 Global 6km SIN Grid V061
+MODIS/Aqua Land Surface Temperature/Emissivity Daily L3 Global 6km SIN Grid V006
+MODIS/Aqua Land Surface Temperature/Emissivity Daily L3 Global 0.05Deg CMG V061
+MODIS/Aqua Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid V006
+VIIRS/NPP Land Surface Temperature and Emissivity 6-Min L2 Swath 750m V002
+MODIS/Aqua Land Surface Temperature/Emissivity Monthly L3 Global 0.05Deg CMG V006
+MODIS/Aqua Land Surface Temperature/Emissivity 8-Day L3 Global 1km SIN Grid V061
+MODIS/Terra Land Surface Temperature/Emissivity Monthly L3 Global 6km SIN Grid V006
+VIIRS/NPP Land Surface Temperature and Emissivity 6-Min L2 Swath 750m V001
+MERRA-2 inst6_3d_ana_Np: 3d,6-Hourly,Instantaneous,Pressure-Level,Analysis,Analyzed Meteorological Fields 0.625 x 0.5 degree V5.12.4 (M2I6NPANA)
+VIIRS/NPP Land Surface Temperature/Emissivity 8-Day L3 Global 1km SIN Grid V001
+MODIS/Terra Land Surface Temperature/Emissivity Daily L3 Global 6km SIN Grid V006
+MODIS/Aqua Land Surface Temperature/Emissivity 8-Day L3 Global 6km SIN Grid V061
+MODIS/Terra Land Surface Temperature/Emissivity 5-Min L2 Swath 1km V061
+MODIS/Terra Land Surface Temperature/Emissivity Daily L3 Global 0.05Deg CMG V061
+MODIS/Terra Land Surface Temperature/Emissivity Daily L3 Global 0.05Deg CMG V006
+MODIS/Aqua Land Surface Temperature/3-Band Emissivity 5-Min L2 1km V061
+MODIS/Aqua Land Surface Temperature/Emissivity 8-Day L3 Global 0.05Deg CMG V006
+MODIS/Terra Land Surface Temperature/Emissivity 8-Day L3 Global 0.05Deg CMG V006
+MODIS/Terra Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid V006
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Night V001
+MODIS/Terra Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid V061
+MODIS/Aqua Land Surface Temperature/3-Band Emissivity 8-Day L3 Global 1km SIN Grid V061
+MODIS/Terra Land Surface Temperature/Emissivity Daily L3 Global 6km SIN Grid V061
+MODIS/Terra Land Surface Temperature/Emissivity 5-Min L2 Swath 1km V006
+MODIS/Terra Land Surface Temperature/3-Band Emissivity 5-Min L2 1km V061
+MODIS/Aqua Land Surface Temperature/Emissivity 8-Day L3 Global 6km SIN Grid V006
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V001
+MODIS/Terra Land Surface Temperature/Emissivity 8-Day L3 Global 0.05Deg CMG V061
+VIIRS/NPP Land Surface Temperature/Emissivity 8-Day L3 Global 1km SIN Grid V002
+MODIS/Terra Land Surface Temperature/3-Band Emissivity 8-Day L3 Global 1km SIN Grid V006
+MODIS/Terra Land Surface Temperature/Emissivity Monthly L3 Global 6km SIN Grid V061
+MODIS/Aqua Land Surface Temperature/Emissivity Monthly L3 Global 0.05Deg CMG V061
+MODIS/Aqua Land Surface Temperature/Emissivity Monthly L3 Global 6km SIN Grid V006
+MODIS/Terra Land Surface Temperature/3-Band Emissivity Daily L3 Global 1km SIN Grid Night V061
+MODIS/Terra Land Surface Temperature/Emissivity 8-Day L3 Global 1km SIN Grid V006
+MODIS/Terra Land Surface Temperature/Emissivity 8-Day L3 Global 6km SIN Grid V061
+MODIS/Aqua Land Surface Temperature/Emissivity 5-Min L2 Swath 1km V061
+MODIS/Terra Land Surface Temperature/Emissivity 8-Day L3 Global 1km SIN Grid V061
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Night V002
+MODIS/Terra Land Surface Temperature/Emissivity Monthly L3 Global 0.05Deg CMG V006
+VIIRS/NPP Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid Day V002
+MODIS/Terra Land Surface Temperature/3-Band Emissivity Daily L3 Global 1km SIN Grid Day V061
+MODIS/Aqua Land Surface Temperature/3-Band Emissivity Daily L3 Global 1km SIN Grid Night V006
+MODIS/Aqua Land Surface Temperature/3-Band Emissivity Daily L3 Global 1km SIN Grid Day V061
+MODIS/Aqua Land Surface Temperature/Emissivity 8-Day L3 Global 1km SIN Grid V006
+ASTER Global Emissivity Dataset, Monthly, 0.05 deg, HDF5 V041
+MODIS/Aqua Land Surface Temperature/3-Band Emissivity Daily L3 Global 1km SIN Grid Night V061
+MODIS/Aqua Land Surface Temperature/Emissivity 5-Min L2 Swath 1km V006
+MODIS/Aqua Land Surface Temperature/Emissivity 8-Day L3 Global 0.05Deg CMG V061
+MODIS/Aqua Land Surface Temperature/3-Band Emissivity Daily L3 Global 1km SIN Grid Day V006
+MODIS/Aqua Land Surface Temperature/Emissivity Monthly L3 Global 6km SIN Grid V061
+MODIS/Terra Land Surface Temperature/3-Band Emissivity 5-Min L2 1km V006
+MODIS/Terra Land Surface Temperature/Emissivity Monthly L3 Global 0.05Deg CMG V061
+ASTER Global Emissivity Dataset, 100 meter, HDF5 V003
+MODIS/Terra Land Surface Temperature/3-Band Emissivity Daily L3 Global 1km SIN Grid Night V006
+You're viewing 9 of 9
+Variables
+The table below lists the variables contained within a single granule for this
+dataset. Variables often contain observed or derived geophysical measurements
+collected from a variety of sources, including remote sensing instruments on
+satellite and airborne platforms, field campaigns, in situ measurements, and
+model outputs. The terms variable, parameter, scientific data set, layer, and band
+have been used across NASA’s Earth science disciplines; however, variable is the
+designated nomenclature in NASA’s Common Metadata Repository (CMR).
+Variable metadata attributes such as Name, Description, Units, Data Type, Fill
+Value, Valid Range, and Scale Factor allow users to efficiently process and analyze
+the data. The full range of attributes may not be applicable to all variables.
+Additional information on variable attributes is typically available in the data,
+user guide, and/or other product documentation.
+For questions on a specific variable, please use the
+Earthdata Forum.
+Name
+Sort descending
+Description
+Units
+Data Type
+Fill Value
+Valid Range
+Scale Factor
+Offset
+Emis_14
+Daily M14 emissivity
+uint8
+1 to 255
+Emis_15
+Daily M15 emissivity
+uint8
+1 to 255
+Emis_16
+Daily M16 emissivity
+uint8
+1 to 255
+LST_1KM
+Daily 1 km Land Surface Temperature
+Kelvin
+uint16
+7500 to 65535
+Daily Quality control for LST and emissivity
+uint16
+0 to 65535
+View_Angle
+View zenith angle of LST
+Degree
+uint8
+0 to 130
+View_Time
+Time of LST observation
+Hours
+uint8
+0 to 240
+You're viewing 7 of 7
