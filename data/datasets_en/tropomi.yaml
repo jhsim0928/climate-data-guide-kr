@@ -284,6 +284,14 @@ citations:
     (for NO2, 10.5270/S5P-s4ljg54) and also cite each product's ATBD for the algorithm. If you obtained the data from GES DISC, say so.
 
 notices:
+  - date: "2026-12-10"
+    level: info
+    title: "Copernicus Sentinel-5 Precursor (S5P) – UPAS processor v3.0.2 operational switch"
+    body: >-
+      On December 9th, 2026, the S5P UPAS processor v3.0.2 has been deployed for HCHO, SO2, CLOUD, O3 and O3_TCL (NRTI: orbit 47441 slice 15, 2026-12-09; OFFL: orbit 47399, 2026-12-06).
+      It fixes the saturation_flag that was falsely triggered in some cases, leading to low QA values in the CLOUD and subsequently O3 (NRTI and OFFL) products, and the O3-TCL processor not reading O3-NRTI files correctly.
+      NRTI products for data acquired during the processing downtime period were not generated.
+    source: https://dataspace.copernicus.eu/news/2026-12-10-copernicus-sentinel-5-precursor-s5p-upas-processor-v302-operational-switch
   - date: "2026-12-03"
     level: info
     title: "System Update of CDSE infrastructure on 11 December 2026 (12:00-16:00 CET)"
@@ -401,4 +409,4 @@ watch_urls:
   - https://www.tropomi.eu/data-products/level-2-products
   - https://sentiwiki.copernicus.eu/web/s5p-products
 
-last_verified: "2026-12-06"
+last_verified: "2026-12-11"
