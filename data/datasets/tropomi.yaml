@@ -277,6 +277,14 @@ citations:
     알고리즘은 각 제품의 ATBD를 함께 밝히세요. GES DISC에서 받았다면 GES DISC 컬렉션을 경유했다고 적는 것이 좋습니다.
 
 notices:
+  - date: "2026-12-10"
+    level: info
+    title: "UPAS 3.0.2 운영 전환 — O3·CLOUD QA 값 문제와 O3_TCL 생성 오류 수정 (NRTI 12월 9일, OFFL 12월 6일 궤도부터)"
+    body: >-
+      ESA는 2026년 12월 9일 UPAS 3.0.2를 배포했다고 알렸습니다. 대상은 HCHO·SO2·CLOUD·O3·O3_TCL이며, 전환 시점은 NRTI 궤도 47441(슬라이스 15, 12월 9일), OFFL 궤도 47399(12월 6일)입니다.
+      포화 플래그가 잘못 켜져 CLOUD와 O3(NRTI·OFFL)의 QA 값이 낮게 나오던 문제와, O3_TCL이 O3 NRTI 파일을 제대로 읽지 못해 파일이 만들어지지 않거나 시간 메타데이터가 틀리던 문제가 고쳐졌습니다.
+      배포 중단 기간에 관측된 NRTI 산출물은 만들어지지 않았습니다. 이전 판(UPAS 3.0.1) 자료에 쓰던 임시 QA 기준은 전환 이후 자료에는 다시 확인하세요.
+    source: https://dataspace.copernicus.eu/news/2026-12-10-copernicus-sentinel-5-precursor-s5p-upas-processor-v302-operational-switch
   - date: "2026-12-03"
     level: info
     title: "CDSE 시스템 업데이트 — 다운로드·EOData·Sentinel Hub·Copernicus Browser 일시 장애 가능 (12월 11일 12:00~16:00 CET, 한국 시간 20:00~24:00)"
@@ -389,4 +397,4 @@ watch_urls:
   - https://www.tropomi.eu/data-products/level-2-products
   - https://sentiwiki.copernicus.eu/web/s5p-products
 
-last_verified: "2026-12-06"
+last_verified: "2026-12-11"
