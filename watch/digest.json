@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "reviewed_at": "2026-12-11T08:16:44+09:00",
+ "reviewed_at": "2026-12-11T13:05:00+09:00",
  "summary": "공지 페이지 276곳 중 42곳이 바뀌었고, 그중 3건(GOSAT-GW G3PA 12/18~24 정지 예고, TROPOMI UPAS 3.0.2 전환, EN4 11월 예비 파일 비Argo 자료 누락)을 새 공지 후보로 올렸습니다(PR #50). Earthdata 공지 목록과 MODIS 버전 7·FLDAS 종료 원문은 오늘도 열지 못해 운영자 확인이 필요합니다.",
  "watch": {
   "date": "2026-12-11",
@@ -486,11 +486,14 @@
     "viirs-*"
    ],
    "url": "https://www.earthdata.nasa.gov/data/alerts-outages",
-   "error": "자동 점검 HTTP 403, WebFetch는 2025년 5월 사본만 돌려주고 개별 글 주소는 거절",
+   "error": "자동 점검 HTTP 403, WebFetch는 2025년 5월 사본만 돌려주고 개별 글 주소는 거절(12:50 직접 확인에서도 같음)",
    "fails": 1
   }
  ],
  "notes": [
+  "직접 확인(12:50) 실패: 운영자 허가 창이 응답되지 않아 GES DISC 공지 API(https://disc.gsfc.nasa.gov/api/alerts?page=1&size=40)와 CERA-20C(https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/cera-20c) WebFetch가 거절됐습니다(PROVENANCE_REQUIRED). CERA-20C는 아침에 열린 결과를 유지합니다.",
+  "직접 확인(12:50) 실패: Earthdata 공지 목록은 또 2025-05-20이 최신인 오래된 사본(43건 중 10건, 링크 없음)만 왔고, FLDAS 종료·MODIS 버전 7 개별 원문은 사이트 오류(client_error)로 열리지 않았습니다. 세 건 모두 운영자 브라우저 확인이 필요합니다.",
+  "직접 확인(12:50): 새 공지 없음 — MERRA-2 소식(최신 글 2026-04-14, 사본). 상단 배너 'Terra Satellite Observations to Cease on December 1, 2026'은 이미 MODIS·MISR·CERES 등 사이트 공지에 있어 새로 만들지 않았습니다.",
   "운영자 확인 필요(직접 확인 못 함): Earthdata 공지 목록 https://www.earthdata.nasa.gov/data/alerts-outages — WebFetch가 오늘도 2025년 5월 사본만 돌려줘 최근 7일 IMERG·MERRA-2·GPCP·GES DISC·VIIRS·MODIS·GLDAS·Suomi NPP·NOAA-20/21·LAADS·LP DAAC·OB.DAAC·NSIDC DAAC 글을 확인하지 못했습니다. 브라우저로 한 번 봐 주세요.",
   "운영자 확인 필요(이전 메모 유지): Earthdata 'Upcoming Release of Version 7 MODIS Land Data Products'(12/7) 원문 https://www.earthdata.nasa.gov/data/alerts-outages/upcoming-release-of-version-7-modis-land-data-products — WebFetch 거절로 오늘도 본문 미확인. MODIS 육상 자료 전체에 새 버전 공지가 필요할 수 있습니다.",
   "운영자 확인 필요(우선, 이전 메모 유지): Earthdata 'FLDAS-Global Noah 3.6 생산 2027-01-01 종료'(12/4) 원문 https://www.earthdata.nasa.gov/data/alerts-outages/production-fldas-global-noah-3.6-datasets-end-january-1-2027 — WebFetch 거절로 본문 미확인. fldas.yaml은 아직 status: active이고 종료 공지가 없습니다.",
