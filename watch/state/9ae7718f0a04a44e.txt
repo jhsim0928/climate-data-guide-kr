@@ -17,10 +17,10 @@ About
 Download
 Updates
 TerraClimate v1.1
-References
+Visualizations
 TERRACLIMATE
 What is terraclimate?
-TerraClimate is a dataset of monthly climate and climatic water balance for global terrestrial surfaces from 1950-present. These data provide important inputs for ecological and hydrological studies at global scales that require high spatial resolution and time-varying data. All data have monthly temporal resolution and a ~4-km (1/30th degree) spatial resolution. We plan to update these data annually. We have also provided future TerraClimate layers commensurate with global mean temperatures +2C and +4C above preindustrial levels, as well as a counterfactual simulation that removes the modeled influence of anthropogenic climate change. These data are available for pseudo years 1950-2025 and described in more detail below.
+TerraClimate is a dataset of monthly climate and climatic water balance for global terrestrial surfaces from 1950-present. These data provide important inputs for ecological and hydrological studies at global scales that require high spatial resolution and time-varying data. All data have monthly temporal resolution and a ~4-km (1/30°) spatial resolution. We plan to update these data annually. We have also provided future TerraClimate layers commensurate with global mean temperatures +2°C and +3°C above preindustrial levels, as well as a counterfactual simulation that removes the modeled influence of anthropogenic climate change. These data are available for pseudo years 1950-2025 and described in more detail below.
 Datasets
 Primary Climate Variables:
 Maximum temperature, minimum temperature, vapor pressure, precipitation accumulation, downward surface shortwave radiation, wind-speed
@@ -31,7 +31,7 @@ Yang et al., 2018
 Methods
 TerraClimate uses climatically aided interpolation, combining high-spatial resolution climatological normals from the
 WorldClim dataset
-, with coarser spatial resolution. The original TerraClimate data used time-varying data from
+, with coarser spatial resolution. The original TerraClimate data (TerraClimate v1.0) used time-varying data from
 CRU Ts4.0
 and the
 Japanese 55-year Reanalysis (JRA55)
@@ -44,13 +44,19 @@ CRU Ts4.09
 climatologies further applied to calculated vapor pressure to create a high-spatial resolution dataset that covers a broader temporal record.
 TerraClimate additionally produces monthly surface water balance datasets using a water balance model that incorporates reference evapotranspiration, precipitation, temperature, and interpolated plant extractable soil water capacity. We used a modified Thornthwaite-Mather climatic water-balance model and extractable soil water storage capacity data at a 0.5° grid from Wang-Erlandsson
 et al.
-For more information on TerraClimate refer to the publication in Scientific Data (
+For more information on TerraClimate v1.0 refer to the publication in Scientific Data (
 Abatzoglou et al., 2018
 ). For information on TerraClimate v1.1, please see the tab above.
+References
+Abatzoglou, J.T., S.Z. Dobrowski, S.A. Parks,
+K.C. Hegewisch, 2018,
+Terraclimate,
+a high-resolution global dataset of monthly climate and climatic water balance from 1958-2015
+, Scientific Data, 170191 (2018). https://doi.org/10.1038/sdata.2017.191
 accuracy
 TerraClimate exhibited strong validation with a number of station-based observations from a variety of networks including the Global Historical Climate Network, SNOTEL, and RAWS. Validation statistics were slightly better than those achieved using the parent CRU Ts 4.0 data, primarily for measures of error due to the improved spatial realism of TerraClimate. In addition, TerraClimate fields of annual reference evapotranspiration were well linked to station-based reference evapotranspiration from FLUXNET stations. Finally, we found that interannual runoff modeled by TerraClimate correlated well to measured streamflow from a number of watersheds globally.
 Climate Projections
-Future climate projections were developed for two different climate futures: (1) when global mean temperatures are 2C warmer than pre-industrial, and (2) when global mean temperatures are 3C above preindustrial. We use a pattern scaling approach that makes use of monthly projections from 20 CMIP6 global climate models, following the approach described in
+Future climate projections were developed for two different climate futures: (1) when global mean temperatures are 2°C warmer than pre-industrial, and (2) when global mean temperatures are 3°C above preindustrial. We use a pattern scaling approach that makes use of monthly projections from 20 CMIP6 global climate models, following the approach described in
 Qin et al., 2020
 and provide projections for monthly climate by imposing projected changes in means and variance from the modes scalable to the change in global mean temperature. This approach is computationally more efficient and provides projections that are mainly agnostic with respect to which model and energy/climate policy pathways we take. A similar approach is taken to develop a counterfactual pseudo-climate dataset that removes the influence of climate change as simulated by GCM. This approach removes the
 low-pass filtered
@@ -67,17 +73,15 @@ in orographic precipitation ratios and inversions.
 The water balance model is simple and uses a static reference landcover – hence does not account for heterogeneity in vegetation types.
 Limited validation in data-sparse regions.
 Likely unable to capture cold air drainages in complex terrain as inherited from CHELSA climatologies
-We do not recommend mixing data from TerraClimate v1.0 with TerraClimate v1.1.
-Visualizations
-Seasonal and interannual animations of selected TerraClimate variables
+We do not recommend mixing data from TerraClimate v1.0 with TerraClimate v1.1. These data have different climatologies stemming from differences in their parent datasets. Likewise, TerraClimate v1.1 uses a dynamically consistent set of variables for interannual variability while TerraClimate v1.0 used different products.
 Netcdf files from THREDDS web server (
 guide for dataset abbreviations
 Individual years
-(1958-present)
+(1950-present)
 Aggregated years
-(1958-present)
-Individual years for +2C climate scenario
-Individual years for +4C climate scenario
+(1950-present)
+Individual years for +2°C climate scenario
+Individual years for +3°C climate scenario
 Individual years for counterfactual scenario
 Climatologies
 (1981-2010 and 1991-2020)
@@ -86,8 +90,7 @@ Download individual netCDF files
 for individual variables and years
 directly from
 data catalogs
-using
-wget script
+using wget script
 tool to batch download files
 Download subsets and point data using
 THREDDS
@@ -107,13 +110,9 @@ using NCSS and these example batch scripts for
 subsets
 points
 Google Earth Engine
-'Get an account' ->
-https://earthengine.google.com/new_signup/
-'code in the playground' ->
-https://developers.google.com/earth-engine/
-'data' ->
-https://code.earthengine.google.com/dataset/IDAHO_EPSCOR/TERRACLIMATE
 Updates to data products (recalls, new variables) will be highlighted here:
+December 9, 2026
+Water balance variables (aet, soil, def, soil, and swe) were reprocessed using the appropriate plant available water storage layers from Wang-Erlandsson et al., 2016 as in the original TerraClimate data.
 November 15, 2026
 TerraClimate v1.1 has been released. These data simplify the process of annual updates and overcome limitations with existing products being discontinued (JRA-55). In short, the TerraClimate v1.1 combines monthly anomalies from ERA5 with high-resolution climatologies from CHELSA with bias correction applied to calculated vapor pressure. These data include both counterfactual and scenarios for global warming levels of +2C and +3C. Additional updates on version 1.1 are available here.
 Legacy TerraClimate datasets have been migrated to an ftp server. Please contact us for information on access.
@@ -144,7 +143,7 @@ Solar radiation and wind data have been revised due to substantial inhomogeneiti
 JRA-55 1958-1972; JRA-55C 1973-1978; ERA-Interim 1979-2017
 We bias correct these three data such that monthly means are equivalent for JRA-55 1963-1972 and JRA-55C 1973-1982 (e.g., January mean solar radiation for these two 10-year periods is assumed to be unchanged), and JRA-55C 1979-1988 and ERA-Interim 1979-1988. This is done to facilitate a single time series of solar radiation and wind speed anomalies that is used in TerraClimate.
 Potential evapotranspiration and water balance variables were rerun to account for this update
-Updated 15 February 2026
+Updated 9 December 2026
 TerraClimate was originally designed to be a static database covering 1958-2015. However, given the interest in its use for a host of applications, we have continued to add years and features. Due to
 JRA-55
 being discontinued and delays in incorporating data from CRU, we have refreshed TerraClimate and introduce TerraClimate v1.1. Below we highlight five key updates for users.
@@ -158,13 +157,11 @@ Wolock and McCabe
 . An rfractor of 0.5 is applied, also see
 Kinnebrew et al., (2025)
 . This results in improved seasonality of runoff when compared with observed streamflow.
-We have updated the +2C and +3C scenarios of TerraClimate using pattern scaling from a multimodel average from GCM participating in CMIP6. These scenarios are considered pseudo climate change experiments in that they preserve the interannual variability from observations (1950-2025) while accounting for the first-order influence of climate change on individual climate variables at the monthly scale.
+We have updated the +2°C and +3°C scenarios of TerraClimate using pattern scaling from a multimodel average from GCM participating in CMIP6. These scenarios are considered pseudo climate change experiments in that they preserve the interannual variability from observations (1950-2025) while accounting for the first-order influence of climate change on individual climate variables at the monthly scale.
 We have produced a counterfactual climate scenario that removes the influence of modeled climate change on the observed data during 1950-2025. This approach removes a low-pass filtered signal derived from a multi-model GCM participating in CMIP6 from the observational data.
-Legacy TerraClimate data are made available as netCDF files from an ftp server. Please contact either John Abatzoglou or Katherine Hegewisch for access information.
-Abatzoglou, J.T., S.Z. Dobrowski, S.A. Parks, K.C. Hegewisch, 2018,
-Terraclimate,
-a high-resolution global dataset of monthly climate and climatic water balance from 1958-2015
-, Scientific Data,
+Legacy TerraClimate data (1958-2025) are made available as netCDF files from an ftp server. Please contact either John Abatzoglou or Katherine Hegewisch for access information.
+For better visualization, please visit
+ClimateToolbox.org
 Proudly powered by
 Weebly
 Home
