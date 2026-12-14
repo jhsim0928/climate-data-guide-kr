@@ -1,7 +1,7 @@
 {
  "date": "2026-12-14",
- "reviewed_at": "2026-12-14T08:18:13+09:00",
- "summary": "공지 페이지 276곳 중 18곳이 바뀌었고, 그중 1건(TerraClimate 물수지 변수 재처리)을 새 공지 후보로 올렸습니다(PR #53). 직접 확인 대상(Earthdata 공지·MERRA-2 소식·CERA-20C·GES DISC 공지)은 WebFetch 허가가 응답되지 않아 열지 못했습니다.",
+ "reviewed_at": "2026-12-14T13:05:00+09:00",
+ "summary": "공지 페이지 276곳 중 18곳이 바뀌었고, 그중 1건(TerraClimate 물수지 변수 재처리)을 새 공지 후보로 올렸습니다(PR #53). 낮 직접 확인(12:50)에서 MERRA-2 소식·CERA-20C·GES DISC 공지는 새 공지가 없었고, Earthdata 공지 목록은 WebFetch가 오래된 사본만 돌려줘 여전히 확인하지 못했습니다.",
  "watch": {
   "date": "2026-12-14",
   "checked": 276,
@@ -24,16 +24,6 @@
   "number": 53
  },
  "pending": [
-  {
-   "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/53",
-   "title": "공지 후보 2026-12-14: TerraClimate 물수지 변수 재처리",
-   "opened": "2026-12-14"
-  },
-  {
-   "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/52",
-   "title": "공지 후보 2026-12-13: IMERG 외 10건 (GES DISC 웹사이트·헬프데스크 메일 12/16 종료)",
-   "opened": "2026-12-13"
-  },
   {
    "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/44",
    "title": "공지 후보 2026-12-01: ICESat-2 해빙 외 2건 (NSIDC 전방 처리 중단, TROPOMI QA 값 문제)",
@@ -318,46 +308,22 @@
     "ghrsst-mur"
    ],
    "url": "https://www.earthdata.nasa.gov/data/alerts-outages",
-   "error": "HTTP 403(자동 점검) / WebFetch 허가 응답 없음(직접 확인 실패)",
+   "error": "HTTP 403(자동 점검) / WebFetch는 2025년 5월 시점의 오래된 사본(43건 중 10건)만 돌려주고 개별 공지 주소는 client_error(직접 확인 실패)",
    "fails": 2
-  },
-  {
-   "datasets": [
-    "merra2"
-   ],
-   "url": "https://www.earthdata.nasa.gov/data/projects/merra-2/news",
-   "error": "HTTP 403(자동 점검) / WebFetch 허가 응답 없음(직접 확인 실패)",
-   "fails": 2
-  },
-  {
-   "datasets": [
-    "cera20c"
-   ],
-   "url": "https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/cera-20c",
-   "error": "HTTP 401(자동 점검) / WebFetch 허가 응답 없음(직접 확인 실패)",
-   "fails": 70
-  },
-  {
-   "datasets": [
-    "imerg",
-    "merra2",
-    "gpcp",
-    "gldas"
-   ],
-   "url": "https://disc.gsfc.nasa.gov/api/alerts?page=1&size=10",
-   "error": "WebFetch 허가 응답 없음(직접 확인 실패)",
-   "fails": 1
   }
  ],
  "notes": [
-  "운영자 확인 필요: 오늘 직접 확인(3-1단계)을 하지 못했습니다. WebFetch가 'PROVENANCE_REQUIRED(허가 요청에 응답 없음)'로 거절되어 Earthdata 공지 목록·MERRA-2 소식·CERA-20C·GES DISC 공지 API를 열지 못했습니다. 예약 실행에서도 WebFetch가 열리도록 허가 설정을 확인해 주세요.",
+  "직접 확인(12:50): WebFetch가 열렸습니다. MERRA-2 소식(최신 항목 2026-04-14, 상단 배너 'Terra 관측 12/1 종료'만 있음)·CERA-20C(공지 없음)·GES DISC 공지 API(12/13 시점 사본, 40건) — 새 공지 없음.",
+  "GES DISC 공지 중 최근 7일 글: 'GES DISC website and help desk email will be discontinued on December 16, 2026'(12/9)은 머지된 PR #52에 반영됨, 'NSG scheduled maintenance 12/9'(12/8)는 감시 자료와 무관. TROPOMI UPAS 3.0.2는 이미 사이트에 공지 있음.",
+  "운영자 확인 필요: Earthdata 공지 목록(https://www.earthdata.nasa.gov/data/alerts-outages)은 WebFetch가 2025년 5월 시점의 오래된 사본(43건 중 10건)만 돌려주고, 아래 개별 공지 주소 4건과 ?page=1도 모두 client_error로 열리지 않았습니다. 오늘 Earthdata 쪽 VIIRS·MODIS·FLDAS·CALIPSO 등은 확인하지 못했습니다.",
+  "참고(7일 범위 밖, 후보 아님): GES DISC 공지 'AIRS Instrument Anomaly from January 19-28, 2026'(11/30 게시, L2/L3 V7 영구 결측)과 'Data Recall - All L3 GPROF data for GPM v08'(12/1) — airs.yaml에는 아직 해당 공지가 없습니다. 필요하면 운영자가 판단해 주세요.",
   "TerraClimate 후보는 WebFetch로 다시 열지 못해 새벽 05:46 자동 점검이 저장한 같은 페이지 전문(watch/state/9ae7718f0a04a44e.txt)에서 확인했습니다.",
   "운영자 확인 필요: TerraClimate 공식 페이지가 v1.1 공개일을 2026-11-15로 적고 있습니다. 기존 공지(2026-02-15, 공개일 불분명)의 날짜 정정 여부를 판단해 주세요. 또 사이트 설명은 '+2°C·+4°C 시나리오'인데 공식 페이지는 +2°C·+3°C로 바뀌었습니다.",
   "운영자 확인 필요(이전 메모 유지, 오늘도 원문 미확인): Earthdata 'Production of the FLDAS-Global Noah 3.6 datasets will end on January 1, 2027'(12/4) https://www.earthdata.nasa.gov/data/alerts-outages/production-fldas-global-noah-3.6-datasets-end-january-1-2027 — fldas.yaml은 아직 status: active.",
   "운영자 확인 필요(이전 메모 유지): Earthdata 'JPSS1/NOAA-20 AND JPSS2/NOAA-21 VIIRS processing delays from November 19, 2026' 12/11 해결 표시 — 확인되면 viirs-* 자료에 해결 공지 필요. https://www.earthdata.nasa.gov/data/alerts-outages/jpss1-noaa-20-jpss2-noaa-21-viirs-processing-delays-from-november-19-2026",
   "운영자 확인 필요(이전 메모 유지): Earthdata 'CALIPSO Lidar Level 2 Polar Stratospheric Cloud (PSC) Products Now Available'(12/10) https://www.earthdata.nasa.gov/data/alerts-outages/calipso-lidar-level-2-polar-stratospheric-cloud-psc-products-now-available",
   "운영자 확인 필요(이전 메모 유지): Earthdata 'Upcoming Release of Version 7 MODIS Land Data Products'(12/7) https://www.earthdata.nasa.gov/data/alerts-outages/upcoming-release-of-version-7-modis-land-data-products",
-  "PR #52(GES DISC 웹사이트 12/16 종료)는 12/16 전에 머지해야 의미가 있습니다.",
-  "참고: 7일 넘게 실패한 주소(CALIPSO·MISR ASDC, AWI, CGLS, GK2A, GOSAT 뉴스, TROPOMI L2 등)의 새 공식 주소는 오늘도 찾아보지 못했습니다(웹 확인 불가)."
+  "참고: 7일 넘게 실패한 주소(CALIPSO·MISR ASDC, AWI, CGLS, GK2A, GOSAT 뉴스, TROPOMI L2 등)의 새 공식 주소는 오늘도 찾아보지 못했습니다(웹 확인 불가).",
+  "PR #52·#53은 12/14 09:25(KST) 머지되어 열린 공지 후보 PR은 #44 하나입니다."
  ]
 }
