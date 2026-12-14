@@ -3,7 +3,8 @@
 "type": "Collection",
 "stac_version": "1.0.0",
 "stac_extensions": [
-"https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+"https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+"https://stac-extensions.github.io/contacts/v1.0.1/schema.json"
 "title": "Arctic Ocean Sea Ice Reanalysis",
 "description": "The Arctic Sea Ice Reanalysis system uses the neXtSIM stand-alone sea ice model running the Brittle-Bingham-Maxwell sea ice rheology on an adaptive triangular mesh of 10 km average cell length. The model domain covers the whole Arctic domain, from Bering Strait to the North Atlantic. neXtSIM is forced by reanalyzed surface atmosphere forcings (ERA5) from the ECMWF (European Centre for Medium-Range Weather Forecasts) and ocean forcings from TOPAZ4b, the ARC MFC MYP system (002_003). neXtSIM assimilates satellite sea ice concentrations from Passive Microwave satellite sensors, and sea ice thickness from CS2SMOS in winter from October 2010 onwards. The output variables are sea ice concentrations (total, young ice, and multi-year ice), sea ice thickness, sea ice velocity, snow depth on sea ice, sea ice type, sea ice age, sea ice ridge volume fraction and sea ice albedo, provided at daily and monthly frequency. The adaptive Lagrangian mesh is interpolated for convenience on a 3 km resolution regular grid in a Polar Stereographic projection. The projection is identical to other ARC MFC products.\n\n**References:**\n\n* Williams, T., Korosov, A., Rampal, P., and Ólason, E.: Presentation and evaluation of the Arctic sea ice forecasting system neXtSIM-F, The Cryosphere, 15, 3207–3227, https://doi.org/10.5194/tc-15-3207-2021, 2021.\n",
 "license": "proprietary",
@@ -195,5 +196,9 @@
 "ARCTIC policy"
 "crs": "EPSG:32661",
 "isStaging": false,
-"admp_updated": "2026-11-26T12:50:56.136263Z"
-"sci:doi": "10.48670/mds-00336"
+"admp_updated": "2026-12-14T15:46:22.874386Z"
+"sci:doi": "10.48670/mds-00336",
+"contacts": [
+"organization": "ARC-NERSC-BERGEN-NO",
+"roles": [
+"resourceProvider"
