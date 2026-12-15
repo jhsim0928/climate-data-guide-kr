@@ -1,16 +1,34 @@
 {
  "date": "2026-12-15",
- "reviewed_at": "2026-12-15T08:17:07+09:00",
- "summary": "공지 페이지 276곳 중 38곳이 바뀌었지만 새 공지 후보는 없습니다. WebFetch 권한 요청에 응답이 없어 직접 확인(Earthdata·MERRA-2·CERA-20C·GES DISC)과 원문 확인을 못 했고, GOSAT-GW 연말연시 서비스 중단·ECMWF 데이터 스토어 보호 조치 갱신·PO.DAAC 웹사이트 이전 3건은 '운영자 확인 필요'로 남겼습니다.",
+ "reviewed_at": "2026-12-15T12:58:00+09:00",
+ "summary": "공지 페이지 276곳 중 38곳이 바뀌었습니다. 낮 직접 확인에서 GOSAT-GW 연말연시 서비스 정지 1건을 새 공지 후보로 올렸습니다(PR #54). NASA Earthdata 공지 목록·개별 글은 WebFetch로도 최신 내용을 못 받아(오래된 사본·오류) 오늘도 확인하지 못했습니다.",
  "watch": {
   "date": "2026-12-15",
   "checked": 276,
   "ok": 245,
   "changed": 38
  },
- "candidates": [],
- "pr": null,
+ "candidates": [
+  {
+   "dataset": "GOSAT (GOSAT-2·GOSAT-GW)",
+   "dataset_id": "gosat",
+   "level": "warning",
+   "date": "2026-12-14",
+   "title": "GOSAT-GW TANSO-3 Product Archive(G3PA) 연말연시 서비스 정지·지원 창구 휴무 (2026-12-28 07:30 ~ 2027-01-04 01:30 UTC)",
+   "source": "https://product.gosat-gw.nies.go.jp/en/news/detail/?newsid=24",
+   "why": "약 1주 동안 G3PA 접속·문의·사용자 등록이 모두 멈추는 계획된 중단이라 GOSAT-GW 자료를 미리 받아 둬야 합니다."
+  }
+ ],
+ "pr": {
+  "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/54",
+  "number": 54
+ },
  "pending": [
+  {
+   "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/54",
+   "title": "공지 후보 2026-12-15: GOSAT-GW G3PA 연말연시 서비스 정지 1건",
+   "opened": "2026-12-15"
+  },
   {
    "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/44",
    "title": "공지 후보 2026-12-01: ICESat-2 해빙 외 2건 (NSIDC 전방 처리 중단, TROPOMI QA 값 문제)",
@@ -279,14 +297,6 @@
   },
   {
    "datasets": [
-    "cera20c"
-   ],
-   "url": "https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/cera-20c",
-   "error": "HTTP 401 / HTTP 401 (브라우저) / 직접 확인(WebFetch)도 권한 요청 미응답으로 실패",
-   "fails": 71
-  },
-  {
-   "datasets": [
     "cgls-lai"
    ],
    "url": "https://land.copernicus.eu/en/production-updates",
@@ -379,7 +389,7 @@
     "viirs-burned-area"
    ],
    "url": "https://www.earthdata.nasa.gov/data/alerts-outages",
-   "error": "HTTP 403 / HTTP 403 (브라우저) / 직접 확인(WebFetch)도 권한 요청 미응답으로 실패",
+   "error": "HTTP 403 / HTTP 403 (브라우저) / 직접 확인(WebFetch)은 2025년 5월 사본만 받아 최신 공지 확인 불가",
    "fails": 3
   },
   {
@@ -399,14 +409,6 @@
    "url": "https://gosat-gw.nies.go.jp/en/news/",
    "error": "HTTP 404 / HTTP 404 (브라우저)",
    "fails": 64
-  },
-  {
-   "datasets": [
-    "merra2"
-   ],
-   "url": "https://www.earthdata.nasa.gov/data/projects/merra-2/news",
-   "error": "HTTP 403 / HTTP 403 (브라우저) / 직접 확인(WebFetch)도 권한 요청 미응답으로 실패",
-   "fails": 3
   },
   {
    "datasets": [
@@ -534,15 +536,13 @@
   }
  ],
  "notes": [
-  "직접 확인 실패: 이번 실행에서는 WebFetch 권한 요청에 응답이 없어 Earthdata 공지 목록·MERRA-2 소식·CERA-20C·GES DISC 공지 API(https://disc.gsfc.nasa.gov/api/alerts?page=1&size=10)와 개별 공지 원문을 하나도 열지 못했습니다. 그래서 오늘은 새벽 자동 점검 사본만으로 판단했고, 원문을 못 본 변경은 후보로 올리지 않았습니다.",
-  "운영자 확인 필요: GOSAT-GW 제품 사이트에 'Notice of Service Downtime and Support Desk Closure During the Year-End and New Year Period (December 28, 2026, to January 4, 2027)' 새 글 — 계획된 접근 중단이라 gosat 공지 후보감이지만 개별 원문(시각·영향 서비스)을 못 열었습니다. https://product.gosat-gw.nies.go.jp/en/home/",
-  "운영자 확인 필요: ECMWF 포럼 'Data Stores Service protection measures affecting data downloads and account access (CDS/ADS/EWDS/ECDS)' 글이 12/14 갱신 표시됨. 같은 글은 era5에 10/22 공지로 이미 있으나 12/14에 무엇이 바뀌었는지(규칙·날짜 추가 여부) 원문을 못 봤습니다. https://forum.ecmwf.int/t/data-stores-service-protection-measures-affecting-data-downloads-and-account-access-cds-ads-ewds-ecds/15481",
-  "운영자 확인 필요: PO.DAAC 웹사이트가 Earthdata로 이전됨(공지 페이지·MUR 자료 페이지가 'Site under maintenance… The PO.DAAC website has been migrated to Earthdata website!'로 바뀜). ghrsst-mur·grace·smap-sss·swot에 GES DISC 때처럼 이전 안내가 필요한지, 자료 다운로드 경로도 바뀌는지는 원문 미확인. 이 주소들은 앞으로 공지 감시가 안 되므로 watch_urls 교체 제안: https://podaac.jpl.nasa.gov/announcements, https://podaac.jpl.nasa.gov/dataset/MUR-JPL-L4-GLOB-v4.1 → Earthdata의 PO.DAAC 새 주소(오늘 확인 못 함).",
-  "운영자 확인 필요(이전 메모 유지, 오늘도 원문 미확인): Earthdata 'Production of the FLDAS-Global Noah 3.6 datasets will end on January 1, 2027'(12/4) https://www.earthdata.nasa.gov/data/alerts-outages/production-fldas-global-noah-3.6-datasets-end-january-1-2027 — fldas.yaml은 아직 status: active.",
-  "운영자 확인 필요(이전 메모 유지): Earthdata 'JPSS1/NOAA-20 AND JPSS2/NOAA-21 VIIRS processing delays from November 19, 2026' 12/11 해결 표시 — 확인되면 viirs-* 자료에 해결 공지 필요. https://www.earthdata.nasa.gov/data/alerts-outages/jpss1-noaa-20-jpss2-noaa-21-viirs-processing-delays-from-november-19-2026",
-  "운영자 확인 필요(이전 메모 유지): Earthdata 'CALIPSO Lidar Level 2 Polar Stratospheric Cloud (PSC) Products Now Available'(12/10) https://www.earthdata.nasa.gov/data/alerts-outages/calipso-lidar-level-2-polar-stratospheric-cloud-psc-products-now-available",
-  "운영자 확인 필요(이전 메모 유지): Earthdata 'Upcoming Release of Version 7 MODIS Land Data Products'(12/7) https://www.earthdata.nasa.gov/data/alerts-outages/upcoming-release-of-version-7-modis-land-data-products",
-  "참고: GES DISC 공지 목록 사본(12/15 새벽)의 새 글은 Giovanni 12/16 19:00 UTC 30분 점검과 NSG 12/14 점검뿐으로 IMERG·OCO-2 자료 공지는 없었습니다(원문 API는 못 열었음).",
+  "직접 확인(12:50): MERRA-2 소식(https://www.earthdata.nasa.gov/data/projects/merra-2/news)은 2026-04-14 이후 새 글 없음 — 새 공지 없음. CERA-20C 페이지는 공지·변경 표시 없음 — 새 공지 없음. 둘 다 WebFetch가 받은 날짜 미상 사본 기준입니다.",
+  "직접 확인: GES DISC 공지 API(https://disc.gsfc.nasa.gov/api/alerts?page=1&size=40, 12/13 사본)의 최근 7일 글은 'GES DISC 웹사이트·헬프데스크 메일 12/16 종료'(12/9, 이미 사이트에 공지 있음)와 NSG 12/9 점검뿐 — IMERG·MERRA-2·OCO-2·GPCP·GLDAS 새 공지 없음. GPM GPROF V08 회수 글(12/1)은 GPROF 산출물에 관한 것으로 IMERG 언급 없음.",
+  "직접 확인 실패: Earthdata 공지 목록(https://www.earthdata.nasa.gov/data/alerts-outages)은 WebFetch가 2025년 5월 사본만 돌려줬고, 개별 글 주소(FLDAS 종료·NOAA-20/21 VIIRS 지연 해결·CALIPSO PSC·MODIS V7 예고)는 모두 클라이언트 오류로 열리지 않았습니다. VIIRS·MODIS·GLDAS·IMERG 등 Earthdata 공지 범위는 오늘 확인하지 못했습니다 — 운영자 확인 필요.",
+  "새 공지 후보(PR #54): GOSAT-GW G3PA 연말연시 서비스 정지(2026-12-28 07:30 ~ 2027-01-04 01:30 UTC, 원문 https://product.gosat-gw.nies.go.jp/en/news/detail/?newsid=24 확인). GOSAT-GW 전용이며 GOSAT·GOSAT-2 제품은 언급 없음.",
+  "확인 완료: ECMWF 포럼 'Data Stores Service protection measures…' 글은 10/22 ECMWF 공지 이후 ECMWF 측 규칙·날짜 갱신이 없고 12/14 표시는 사용자 댓글(대기열 지연 호소 등)로 보입니다 — era5 기존 공지로 충분, 새 공지 아님.",
+  "운영자 확인 필요(계속): PO.DAAC 웹사이트 Earthdata 이전 — WebFetch로 연 https://podaac.jpl.nasa.gov/announcements 는 2026-01-08 이후 글이 없는 오래된 사본이라 이전 안내를 확인하지 못했습니다. watch_urls 교체 제안은 새 주소 확인 후로 미룹니다.",
+  "운영자 확인 필요(계속, 원문 열기 실패): Earthdata 'FLDAS-Global Noah 3.6 생산 2027-01-01 종료'(fldas.yaml 아직 active), 'NOAA-20/21 VIIRS 처리 지연 12/11 해결', 'CALIPSO PSC 산출물 공개'(12/10), 'MODIS V7 육상 산출물 공개 예정'(12/7). 브라우저로 확인 부탁드립니다.",
   "참고: 7일 넘게 실패한 주소(CALIPSO·MISR ASDC, AWI, CGLS, GK2A, GOSAT 뉴스, TROPOMI L2, CEDA 카탈로그 등)의 새 공식 주소는 오늘도 찾아보지 못했습니다(웹 확인 불가)."
  ]
 }
