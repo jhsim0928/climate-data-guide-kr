@@ -275,6 +275,14 @@ citations:
     정확한 권장 문구는 CDS 데이터셋 페이지의 "Citation and attribution" 항목을 확인하세요.
 
 notices:
+  - date: "2026-12-15"
+    level: warning
+    title: "ERA5 단일 고도(시간별) 'Evaporation' 변수 이름이 'Total evaporation'으로 변경 — 기존 API 요청 실패, total_evaporation으로 수정"
+    body: >-
+      ECMWF는 2026년 12월 15일 CDS 'ERA5 hourly data on single levels from 1979 to present'의 'Evaporation' 변수 이름을 ERA5-Land 등과 맞추려고 'Total evaporation'으로 바꿨다고 알렸습니다.
+      자료 값은 그대로지만 'Evaporation'을 요청하던 기존 API 요청은 이제 실패하므로 "variable": ["total_evaporation"]으로 고쳐야 합니다(CDS 다운로드 양식의 'Show API request code'로 확인 가능).
+      ECMWF는 다른 ERA5 카탈로그 항목은 영향이 없다고 밝혔습니다.
+    source: https://forum.ecmwf.int/t/api-warning-for-era5-on-single-levels-evaporation-renamed-total-evaporation/15776
   - date: "2026-11-23"
     level: warning
     title: "ERA5 일별 통계(단일 고도) 맑은 하늘 복사 변수 6종 1시간 어긋남 — 11월 23일 09 UTC 전에 받은 자료는 다시 받기"
@@ -335,4 +343,4 @@ watch_urls:
   - https://forum.ecmwf.int/c/announcements/5
   - https://www.ecmwf.int/en/publications/newsletters
 
-last_verified: "2026-11-25"
+last_verified: "2026-12-16"

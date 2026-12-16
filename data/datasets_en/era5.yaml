@@ -280,6 +280,14 @@ citations:
     For the exact recommended wording, see "Citation and attribution" on the CDS dataset page.
 
 notices:
+  - date: "2026-12-15"
+    level: warning
+    title: "API warning for ERA5 on single levels: \"Evaporation\" renamed \"Total evaporation\""
+    body: >-
+      On 15 December 2026 the variable "Evaporation" was renamed "Total Evaporation" in the CDS entry "ERA5 hourly data on single levels from 1979 to present",
+      for consistency with other reanalysis datasets such as ERA5-Land. There is no change in the data themselves, but previous API requests asking for "Evaporation" will now fail
+      and need to be updated to use "variable": ["total_evaporation"]. No other ERA5 catalogue entries are affected.
+    source: https://forum.ecmwf.int/t/api-warning-for-era5-on-single-levels-evaporation-renamed-total-evaporation/15776
   - date: "2026-11-23"
     level: warning
     title: "Issue affecting some radiation parameters from the ERA5 post-processed daily statistics on single levels"
@@ -341,4 +349,4 @@ watch_urls:
   - https://forum.ecmwf.int/c/announcements/5
   - https://www.ecmwf.int/en/publications/newsletters
 
-last_verified: "2026-11-25"
+last_verified: "2026-12-16"
