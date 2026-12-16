@@ -1,16 +1,43 @@
 {
   "date": "2026-12-16",
-  "reviewed_at": "2026-12-16T08:17:01+09:00",
-  "summary": "공지 페이지 276곳 중 34곳이 바뀌었으나, 오늘은 웹 원문 확인이 모두 막혀 새 공지 후보를 올리지 않았습니다. EarthCARE 생산 일시 중단·ERA5 증발 변수 이름 변경 등 3건은 운영자 확인이 필요합니다.",
+  "reviewed_at": "2026-12-16T12:58:00+09:00",
+  "summary": "공지 페이지 276곳 중 34곳이 바뀌었습니다. 낮 직접 확인에서 원문을 열어 EarthCARE L1·L2 생산 일시 중단과 ERA5 증발 변수 이름 변경 2건을 새 공지 후보로 올렸습니다(PR #55). NASA Earthdata 공지 목록·개별 글은 오늘도 열지 못했습니다.",
   "watch": {
     "date": "2026-12-16",
     "checked": 276,
     "ok": 237,
     "changed": 34
   },
-  "candidates": [],
-  "pr": null,
+  "candidates": [
+    {
+      "dataset": "EarthCARE",
+      "dataset_id": "earthcare",
+      "level": "warning",
+      "date": "2026-12-15",
+      "title": "보조 파일 문제로 EarthCARE L1·L2 산출물 생성 일시 중단 (12월 14일부터, 재개 시점 미정)",
+      "source": "https://earth.esa.int/eogateway/news/temporary-suspension-of-earthcare-l1-and-l2-product-generation",
+      "why": "12월 14일부터 L1·L2 산출물이 전혀 만들어지지 않아 최근 자료에 빈 기간이 생깁니다(해결 뒤 보충 예정)."
+    },
+    {
+      "dataset": "ERA5",
+      "dataset_id": "era5",
+      "level": "warning",
+      "date": "2026-12-15",
+      "title": "ERA5 단일 고도(시간별) 'Evaporation' 변수 이름이 'Total evaporation'으로 변경 — 기존 API 요청 실패, total_evaporation으로 수정",
+      "source": "https://forum.ecmwf.int/t/api-warning-for-era5-on-single-levels-evaporation-renamed-total-evaporation/15776",
+      "why": "자료 값은 같지만 기존 'Evaporation' API 요청이 실패하므로 스크립트를 total_evaporation으로 고쳐야 합니다."
+    }
+  ],
+  "pr": {
+    "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/55",
+    "number": 55
+  },
   "pending": [
+    {
+      "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/55",
+      "title": "공지 후보 2026-12-16: EarthCARE 외 1건 (L1·L2 생산 일시 중단, ERA5 증발 변수 이름 변경)",
+      "opened": "2026-12-16"
+    },
     {
       "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/44",
       "title": "공지 후보 2026-12-01: ICESat-2 해빙 외 2건 (NSIDC 전방 처리 중단, TROPOMI QA 값 문제)",
@@ -169,6 +196,13 @@
       ],
       "url": "https://osi-saf.eumetsat.int/community/list-of-service-messages",
       "reason": "12/15 서비스 메시지는 Metop-B 해수면·해빙 표면온도(OSI-205-c, OSI-203-c, 해수면온도 분야) — ASCAT 바람·해빙 농도·표류 산출물 아님"
+    },
+    {
+      "datasets": [
+        "tropomi"
+      ],
+      "url": "https://dataspace.copernicus.eu/news/2026-12-15-cdse-web-portal-update-scheduled-16-december-2026-0900-0930-cet",
+      "reason": "CDSE 웹 포털만 최대 15분 중단(12/16 09:00~09:30 CET), 다운로드 API 언급 없음 — 직접 확인 결과 공지 불필요"
     }
   ],
   "errors": [
@@ -179,15 +213,6 @@
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
       "fails": 66,
-      "last_ok": null
-    },
-    {
-      "url": "https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/cera-20c",
-      "datasets": [
-        "cera20c"
-      ],
-      "error": "HTTP 401 / HTTP 401 (브라우저)",
-      "fails": 73,
       "last_ok": null
     },
     {
@@ -317,15 +342,6 @@
       "error": "HTTP 404 / HTTP 404 (브라우저)",
       "fails": 66,
       "last_ok": null
-    },
-    {
-      "url": "https://www.earthdata.nasa.gov/data/projects/merra-2/news",
-      "datasets": [
-        "merra2"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 5,
-      "last_ok": "2026-12-12"
     },
     {
       "url": "https://asdc.larc.nasa.gov/project/MISR",
@@ -468,12 +484,13 @@
     }
   ],
   "notes": [
-    "오늘 실행에서 WebFetch가 모두 거절됐습니다(권한 요청에 응답할 사람이 없어 'PROVENANCE_REQUIRED'). 그래서 개별 공지 원문을 하나도 열지 못했고, REVIEW.md 규칙대로 원문을 못 본 후보는 PR로 올리지 않았습니다.",
-    "운영자 확인 필요: EarthCARE 'Temporary Suspension of EarthCARE L1 and L2 Product Generation'(EarthCARE 자료·자료 품질 페이지 두 곳에 새로 보임) — L1·L2 산출물 생성 일시 중단으로 보여 공지 가능성이 큽니다. 날짜·기간은 원문 확인 필요(https://earth.esa.int/eogateway/missions/earthcare/data).",
-    "운영자 확인 필요: ECMWF 포럼 'API warning for ERA5 on single levels: “Evaporation” renamed “Total evaporation”'(12/15, C3S 공지, era5 태그) — ERA5 단일 고도 증발 변수 이름 변경으로 API 요청에 영향 가능. ERA5 공지 후보로 보이나 원문 미확인(https://forum.ecmwf.int/c/announcements/5). ERA5-Land 해당 여부도 원문으로 확인 필요.",
-    "운영자 확인 필요: CDSE 'CDSE Web Portal Update Scheduled for 16 December 2026 09:00-09:30 CET'(한국 시간 17:00~17:30) — 웹 포털 30분 점검으로 보이며 TROPOMI 다운로드 영향 여부는 원문 미확인(https://dataspace.copernicus.eu/news). 같은 목록의 Sentinel-3A/3B 궤도 조정 글은 TROPOMI와 무관.",
-    "직접 확인 실패: Earthdata 공지 목록(https://www.earthdata.nasa.gov/data/alerts-outages), MERRA-2 소식(https://www.earthdata.nasa.gov/data/projects/merra-2/news), CERA-20C(https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/cera-20c), GES DISC 공지 API(https://disc.gsfc.nasa.gov/api/alerts?page=1&size=10) 모두 WebFetch 거절로 열지 못했습니다 — VIIRS·MODIS·GLDAS·IMERG·MERRA-2·GPCP 등 범위 오늘 미확인, 운영자 확인 필요.",
-    "운영자 확인 필요(계속): 어제 남긴 Earthdata 'FLDAS-Global Noah 3.6 생산 2027-01-01 종료', 'NOAA-20/21 VIIRS 처리 지연 12/11 해결', 'CALIPSO PSC 산출물 공개', 'MODIS V7 육상 산출물 공개 예정', PO.DAAC Earthdata 이전 건은 오늘도 원문을 열지 못했습니다.",
-    "참고: 7일 넘게 실패한 주소(CALIPSO·MISR ASDC, AWI, CGLS, GK2A, GOSAT 뉴스, TROPOMI L2, CEDA 카탈로그, CERA-20C 등)의 새 공식 주소는 오늘도 찾지 못했습니다(웹 확인 불가)."
+    "낮 직접 확인(12:50): WebFetch 허가가 승인되어 원문을 열었습니다.",
+    "새 공지 후보(PR #55): EarthCARE L1·L2 생산 일시 중단(12/15 ESA 공지, 원문 확인)과 ERA5 단일 고도 'Evaporation'→'Total evaporation' 이름 변경(12/15 ECMWF 포럼, 원문 확인 — 다른 ERA5 항목·ERA5-Land는 영향 없다고 명시). 아침에 '운영자 확인 필요'였던 두 건을 해소했습니다.",
+    "확인 완료: CDSE 'Web Portal Update 16 December 2026 09:00-09:30 CET'은 웹 포털만 최대 15분 중단 — TROPOMI 공지 불필요. 같은 목록의 S5P UPAS 3.0.2 운영 전환(12/10)은 이미 tropomi 공지에 있음.",
+    "직접 확인: MERRA-2 소식(https://www.earthdata.nasa.gov/data/projects/merra-2/news) 최신 글 2026-04-14 — 새 공지 없음. CERA-20C(https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/cera-20c) 공지·상태 변경 표시 없음 — 새 공지 없음. 둘 다 WebFetch가 날짜 미상 사본을 준 기준입니다.",
+    "직접 확인: GES DISC 공지 API(https://disc.gsfc.nasa.gov/api/alerts?page=1&size=40, 12/13 사본) 최근 7일 글은 GES DISC 웹사이트·헬프데스크 12/16 종료(이미 공지 있음), NSG 12/9 점검, CDSE 12/7 업그레이드(지난 일)뿐 — IMERG·MERRA-2·GPCP·GLDAS 새 공지 없음.",
+    "직접 확인 실패: Earthdata 공지 목록(https://www.earthdata.nasa.gov/data/alerts-outages)은 WebFetch가 2025년 5월 사본만 돌려줬고(errors에 유지), 12/12 저장 사본의 제목으로 만든 개별 글 주소 8개(FLDAS 종료·MODIS V7 예고·NOAA-20/21 VIIRS 지연 해결·CALIPSO PSC)는 모두 클라이언트 오류로 열리지 않았습니다. 목록 사본이 낡아 링크 주소(href)도 물을 수 없었습니다 — 운영자 확인 필요.",
+    "운영자 확인 필요(계속): Earthdata 'Production of the FLDAS-Global Noah 3.6 datasets will end on January 1, 2027'(12/4, fldas.yaml 아직 active), 'Upcoming Release of Version 7 MODIS Land Data Products'(12/7), 'JPSS1/NOAA-20 AND JPSS2/NOAA-21 VIIRS processing delays from November 19, 2026'(12/11 해결), 'CALIPSO Lidar Level 2 PSC Products Now Available'(12/10). 브라우저로 확인 부탁드립니다. PO.DAAC Earthdata 이전 건도 미확인.",
+    "참고: 7일 넘게 실패한 주소(CALIPSO·MISR ASDC, AWI, CGLS, GK2A, GOSAT 뉴스, TROPOMI L2, CEDA 카탈로그 등)의 새 공식 주소는 오늘도 찾지 못했습니다."
   ]
 }
