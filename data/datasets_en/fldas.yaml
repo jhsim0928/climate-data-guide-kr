@@ -13,8 +13,10 @@ order: 21
 domains: [육지, 수문]
 provider: NASA GSFC Hydrological Sciences Laboratory (HSL) / GES DISC (in support of FEWS NET)
 
-status: active
+status: deprecated
 status_note: >-
+  Production of the global Noah 3.6 monthly products (final, preliminary, anomaly and climatology) will end on January 1, 2027, with decommissioning after June 30, 2027;
+  the replacement, FLDAS3-Global Noah-MP, had not yet been released at the time of the alert (2026-12-04). The Central Asia Noah-MP daily product is not covered by this alert.
   The global Noah 0.1° monthly product is updated every month in a final version (MERRA-2 and CHIRPS, 1982 onward) and a preliminary version (GDAS and CHIRPS-Prelim, 2019 onward),
   and the Central Asia Noah-MP 0.01° daily product is produced every day with a one-day lag. On 2026-10-13 the final version reached August 2026, the preliminary version September 2026,
   and the Central Asia daily data 11 October 2026. The African regional products (retired in 2019) and the Central Asia Noah 3.6 daily product (production stopped 2023-10-01) are no longer offered,
@@ -272,6 +274,24 @@ citations:
     the Goddard Earth Sciences (GES) Data and Information Services Center (DISC)."
 
 transitions:
+  - from: FLDAS Global Noah 3.6 monthly (FLDAS_NOAH01_C_GL_M and three related products)
+    to: FLDAS3-Global Noah-MP (FLDAS_NOAHMP01_*)
+    status: planned
+    date: "2027-01"
+    summary: >-
+      Production of the FLDAS-Global Noah 3.6 datasets will end on January 1, 2027, with decommissioning after June 30, 2027. The replacement, FLDAS3-Global Noah-MP, had not yet been released at the time of the alert (2026-12-04).
+    changes:
+      - aspect: Land surface model
+        before: Noah 3.6
+        after: Noah-MP
+      - aspect: Short name
+        before: "FLDAS_NOAH01_C_GL_M, FLDAS_NOAH01_CP_GL_M, FLDAS_NOAH01_C_GL_MA, FLDAS_NOAH01_C_GL_MC"
+        after: "FLDAS_NOAHMP01_CR_GL_D, _M, _MC; FLDAS_NOAHMP01_CS_GL_D, _M, _MC; FLDAS_NOAHMP01_CSP_GL_D, _M"
+    impacts:
+      - "If you use the global Noah 3.6 data, download the files you need before June 30, 2027, and update short names once FLDAS3 is released."
+    sources:
+      - name: NASA Earthdata alert (2026-12-04)
+        url: https://www.earthdata.nasa.gov/data/alerts-outages/production-fldas-global-noah-3.6-datasets-end-january-1-2027
   - from: FLDAS Central Asia Noah 3.6 daily (FLDAS_NOAH001_G_CA_D)
     to: FLDAS2 Central Asia Noah-MP daily (FLDAS_NOAHMP001_G_CA_D)
     status: completed
@@ -323,6 +343,14 @@ transitions:
         url: https://docserver.gesdisc.eosdis.nasa.gov/public/project/hydrology/README_FLDAS.pdf
 
 notices:
+  - date: "2026-12-04"
+    level: critical
+    title: Production of the FLDAS-Global Noah 3.6 datasets will end on January 1, 2027
+    body: >-
+      Production of the FLDAS-Global Noah 3.6 datasets will end on January 1, 2027, and the datasets will be decommissioned after June 30, 2027.
+      Affected products are FLDAS_NOAH01_CP_GL_M, FLDAS_NOAH01_C_GL_M, FLDAS_NOAH01_C_GL_MA and FLDAS_NOAH01_C_GL_MC.
+      The replacement, FLDAS3-Global Noah-MP, had not yet been released at the time of the alert. The alert does not state the last data month; download any files you need before decommissioning.
+    source: https://www.earthdata.nasa.gov/data/alerts-outages/production-fldas-global-noah-3.6-datasets-end-january-1-2027
   - date: "2026-12-09"
     level: warning
     title: GES DISC website and help desk email will be discontinued on December 16, 2026
@@ -379,4 +407,4 @@ watch_urls:
   - https://ldas.gsfc.nasa.gov/fldas/models/central-asia
   - https://docserver.gesdisc.eosdis.nasa.gov/public/project/hydrology/README_FLDAS.pdf
 
-last_verified: "2026-12-13"
+last_verified: "2026-12-20"
