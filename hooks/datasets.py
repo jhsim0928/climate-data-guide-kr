@@ -340,6 +340,8 @@ def validate(d: dict, src: Path) -> None:
     for i, n in enumerate(d.get("notices") or []):
         if not DATE_RE.match(str(n.get("date", ""))):
             errors.append(f"notices[{i}].date 형식은 YYYY-MM 또는 YYYY-MM-DD")
+        if "urgent" in n and (n["urgent"] is not True or n.get("level") != "warning"):
+            errors.append(f"notices[{i}].urgent는 level이 warning인 공지에만 true로 적어요 (중요 공지는 자동으로 당일 발송)")
         if n.get("level") not in LEVEL:
             errors.append(f"notices[{i}].level은 {list(LEVEL)} 중 하나")
         if not n.get("source"):
@@ -1149,6 +1151,10 @@ def render_notices(datasets: list[dict]) -> str:
         "# 중요 공지", "",
         "자료를 만들거나 배포하는 **기관**(ECMWF·NASA·NOAA 등)이 발표한 공지 가운데, 제공 중단·서비스 이전·품질 문제처럼 **분석에 영향을 주는 것**을 최신순으로 모았습니다.",
         "이 사이트의 소식이 아니라 각 기관 공지를 짧게 정리한 것이며, 제목을 누르면 **기관의 원문 공지**로 연결됩니다. 새 공지를 메일로 받고 싶다면 [중요 공지 알림 신청](subscribe.md)을 이용하세요.", "",
+        '!!! info "공지는 이렇게 올라와요"',
+        "    - **바로 올리는 공지** — **중요** 공지와, 받은 자료를 다시 받아야 하거나 며칠 안에 서비스가 멈추는 **급한 주의** 공지는 운영자가 확인하는 대로 올리고 메일도 그날 보냅니다.",
+        "    - **매주 월요일에 모아 올리는 공지** — 그 밖의 **주의**와 **안내** 공지는 한 주 치를 모아 월요일 오전에 올리고, 메일도 한 통으로 보냅니다.",
+        "    - 표의 날짜는 **기관이 발표한 날**이라, 이 사이트에 올라온 날보다 며칠 빠를 수 있습니다. 급한 분석을 앞두고 있다면 기관의 공지 페이지도 함께 확인하세요.", "",
     ] + up + [
         '<section class="notice-filter cdg-form" id="notice-filter" data-search-exclude>'
         '<label class="field">데이터셋<select id="nf-dataset"><option value="">전체 데이터셋</option>' + opts + "</select></label>"
@@ -1490,7 +1496,7 @@ def on_files(files, config):
 
 
 def notices_json(datasets: list[dict]) -> str:
-    """메일 알림용 공지 목록 (mailing/Code.gs 가 하루 한 번 읽어 새 공지만 발송).
+    """메일 알림용 공지 목록 (mailing/Code.gs 가 매시간 읽어 새 공지만 발송: 중요·urgent는 바로, 나머지는 월요일).
     key 가 처음 보이는 공지만 '새 공지'로 취급하므로, 이미 올린 공지의 날짜·제목을 고치면 다시 발송됩니다."""
     # 영어판 공지도 한국어판과 같은 key 를 써야 발송 기록이 하나로 관리됨 (같은 자료 안 같은 순서의 공지끼리 짝지음)
     ko_by_id = {d["id"]: d for d in _ko_datasets}
@@ -1509,6 +1515,7 @@ def notices_json(datasets: list[dict]) -> str:
             "key": key_of(d, n),
             "date": str(n["date"]),
             "level": n["level"],
+            "urgent": n["level"] == "critical" or bool(n.get("urgent")),
             "dataset_id": d["id"],
             "dataset_name": d["name"],
             "title": n["title"],

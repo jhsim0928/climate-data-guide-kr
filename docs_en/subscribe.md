@@ -15,7 +15,8 @@ Get an email when a new notice — end of production, service migration, quality
 ## How alerts work
 
 - Notices are posted only after the maintainer has checked the official source; unconfirmed news is never sent.
-- New notices are bundled into one email once a day (around 09:00 KST).
+- **Critical** notices and **urgent warnings** (data you need to download again, or a service interruption within days) are emailed the day they are posted. Notices posted at night in Korea go out the next morning.
+- All other **Warning** and **Info** notices are bundled into one email **every Monday morning** (Korea time).
 - After signing up you will receive a confirmation email. Your subscription is active only after you click **Confirm subscription**. If you cannot find it, check your spam folder and mark it as "Not spam".
 - Every email has an unsubscribe link, and you can unsubscribe at any time.
 - Severity levels are the same as on the [Notices](notices.md) page: **Critical · Warning · Info**.

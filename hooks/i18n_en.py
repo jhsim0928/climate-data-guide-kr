@@ -268,6 +268,13 @@ UI = {
         "Announcements from the **agencies that produce or distribute the data** (ECMWF, NASA, NOAA and others) that **can affect your analysis** — end of production, service migrations, quality issues — newest first.",
     "이 사이트의 소식이 아니라 각 기관 공지를 짧게 정리한 것이며, 제목을 누르면 **기관의 원문 공지**로 연결됩니다. 새 공지를 메일로 받고 싶다면 [중요 공지 알림 신청](subscribe.md)을 이용하세요.":
         "These are short summaries of each provider's announcement, not news about this site; click a title to open the **provider's original notice**. To get new notices by email, sign up for [notice alerts](subscribe.md).",
+    '!!! info "공지는 이렇게 올라와요"': '!!! info "When notices are posted"',
+    "- **바로 올리는 공지** — **중요** 공지와, 받은 자료를 다시 받아야 하거나 며칠 안에 서비스가 멈추는 **급한 주의** 공지는 운영자가 확인하는 대로 올리고 메일도 그날 보냅니다.":
+        "- **Right away** — **Critical** notices, and **urgent warnings** (data you need to download again, or a service interruption within days), are posted as soon as the maintainer has checked them and emailed the same day.",
+    "- **매주 월요일에 모아 올리는 공지** — 그 밖의 **주의**와 **안내** 공지는 한 주 치를 모아 월요일 오전에 올리고, 메일도 한 통으로 보냅니다.":
+        "- **Every Monday** — All other **Warning** and **Info** notices are collected over the week, then posted and emailed together on Monday morning (Korea time).",
+    "- 표의 날짜는 **기관이 발표한 날**이라, 이 사이트에 올라온 날보다 며칠 빠를 수 있습니다. 급한 분석을 앞두고 있다면 기관의 공지 페이지도 함께 확인하세요.":
+        "- Dates in the table are when the **provider announced** the change, which can be several days before it appears here. If your analysis is time-critical, check the provider's own notice page as well.",
     "<th>공지일</th><th>자료</th><th>발표 기관</th><th>구분</th><th>기관 공지 (원문)</th>": "<th>Date</th><th>Dataset</th><th>Provider</th><th>Level</th><th>Provider notice (original)</th>",
     "| 공지일 | 자료 | 발표 기관 | 구분 | 기관 공지 (원문) |": "| Date | Dataset | Provider | Level | Provider notice (original) |",
     "<strong>변수로 찾기</strong><span>강수·기온·SST처럼 변수 이름으로 자료 찾기</span>": "<strong>Find by variable</strong><span>Search datasets by a variable such as precipitation, temperature or SST</span>",
