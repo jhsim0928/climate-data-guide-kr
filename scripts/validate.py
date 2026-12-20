@@ -46,6 +46,8 @@ try:
                     problems.append(f"{d['id']}: 공지 개수가 달라요 (한국어 {len(d['notices'])}건, 영어 {len(e['notices'])}건)")
                 if [n["date"] for n in e["notices"]] != [n["date"] for n in d["notices"]]:
                     problems.append(f"{d['id']}: 공지 날짜·순서가 한국어판과 달라요")
+                if [(n["level"], bool(n.get("urgent"))) for n in e["notices"]] != [(n["level"], bool(n.get("urgent"))) for n in d["notices"]]:
+                    problems.append(f"{d['id']}: 공지 level·urgent 값이 한국어판과 달라요")
                 for k in ("status", "domain", "group", "category"):
                     if e.get(k) != d.get(k):
                         problems.append(f"{d['id']}: {k} 값이 한국어판과 달라요 ({d.get(k)} / {e.get(k)})")

@@ -12,10 +12,13 @@
    지난번과 달라진 줄을 `watch/changes.json`에 남깁니다.
 2. **08시 — Claude (이 문서)**
    바뀐 부분이 진짜 새 공지인지 판단하고, 공지라면 한국어·영어 YAML에 공지를 써서 **PR(공지 후보)** 을 엽니다.
+   급한 공지는 당일 PR, 나머지는 다음 월요일에 승인할 주간 PR 하나에 모읍니다(5단계).
    결과를 `watch/digest.json`에 남깁니다.
 3. **09시 — Apps Script `dailyDigest`**
    `watch/digest.json`을 읽어 운영자에게 요약 메일을 보냅니다(승인 버튼 = PR 링크).
+   월요일과, 급한 공지 후보·`attention`·점검 실패가 있는 날에만 보냅니다.
 4. **운영자가 PR을 머지(승인)** → 사이트 배포 → Apps Script `checkNotices`(매시간, 08~21시)가 구독자에게 알림 메일.
+   급한 공지는 바로, 나머지는 월요일 10시부터 일주일치를 한 통으로 보냅니다.
 
 Claude는 **main에 공지를 직접 올리지 않습니다.** main에 직접 올리는 것은 `watch/digest.json` 하나뿐입니다.
 
@@ -99,7 +102,14 @@ pip install --break-system-packages -q -r requirements.txt
   - `critical`: 생산 종료, 자료 오류·철회처럼 분석 결과를 바꿀 수 있는 것
   - `warning`: 지연, 접근 장애, 일부 기간·변수 문제, 곧 있을 서비스 이전
   - `info`: 새 버전 공개, 일반 변경 안내
-- **영어** `data/datasets_en/<id>.yaml`의 `notices:` **같은 위치(맨 위)** 에 같은 `date`·`level`·`source`로 추가.
+- **급한 공지 가르기** — 메일과 PR이 나뉘는 기준입니다.
+  - `critical`은 모두 급한 공지입니다(따로 표시하지 않음).
+  - `warning` 가운데 다음 중 하나면 두 언어 파일 모두 `level` 아래에 `urgent: true`를 적습니다.
+    - 이미 받은 자료를 다시 받거나 쓰지 말아야 하는 오류
+    - **다음 월요일 전에** 시작하거나 끝나는 접근·생산 중단(월요일에 알리면 늦는 것)
+  - 그 밖의 `warning`과 모든 `info`는 급하지 않은 공지입니다. `info`에는 `urgent`를 쓰지 않습니다.
+  - 애매하면 급하지 않은 쪽으로 두고 PR 본문에 이유를 적습니다.
+- **영어** `data/datasets_en/<id>.yaml`의 `notices:` **같은 위치(맨 위)** 에 같은 `date`·`level`·`urgent`·`source`로 추가.
   제목·본문은 한국어를 번역하지 말고 **원문 영어 공지의 표현**으로 씁니다.
 - 공지 때문에 자료 상태가 바뀌면(예: 생산 종료 → `ended`, 장기 지연 → `delayed`) 두 파일의 `status`·`status_note`(·`successor`)도 고치고 PR 본문에 따로 적습니다.
 - 두 파일의 `last_verified`를 오늘 날짜로 바꿉니다.
@@ -117,17 +127,35 @@ python scripts/check_en.py     # 영어판에 한국어가 남았는지
 
 ### 5. 공지 후보 PR 열기
 
+PR은 두 종류이며, 한 PR에 섞지 않습니다.
+
+| | 당일 PR | 주간 PR |
+|---|---|---|
+| 담는 공지 | 급한 공지(`critical`, `urgent: true`) | 나머지(`warning`, `info`) |
+| 브랜치 | `notice/YYYY-MM-DD` (오늘) | `notice/weekly-YYYY-MM-DD` (승인할 월요일) |
+| 제목 | `[당일] 공지 후보 YYYY-MM-DD: …` | `[주간] 공지 후보 YYYY-MM-DD(월): N건` |
+| 승인 | 바로 | 월요일 오전 |
+
+- **승인할 월요일**: 월요일 아침 점검에서 찾은 것은 오늘, 그 밖에는(월요일 낮 직접 확인 포함) 다음 월요일입니다.
+- **주간 PR에 더하기**: 그 월요일의 브랜치가 이미 있으면 새로 만들지 말고 거기에 커밋을 더한 뒤, PR 제목의 건수와 본문 목록을 고칩니다
+  (`gh api -X PATCH $R/pulls/<번호> -f title=… -F body=@<파일>`). 없으면 main에서 새로 만듭니다.
+- **이미 모아 둔 공지가 달라졌을 때**: 주간 PR에 든 공지가 해결·변경됐으면 그 PR에서 바로 고칩니다. 급해졌으면 주간 PR에서 빼고 당일 PR로 옮깁니다.
+- **월요일 아침 점검**: 주간 PR에 `git merge origin/main`으로 main을 합치고(rebase·force-push 금지), 이미 끝난 점검처럼 때를 놓친 내용이 없는지 다시 보고,
+  4단계 검사를 다시 통과시킨 뒤 push 합니다. 같은 파일의 `notices` 맨 위에서 충돌하면 두 공지를 모두 살리고 최신 날짜를 위에 둡니다.
+
+당일 PR 예(주간 PR은 브랜치·제목만 표대로 바꿈):
+
 ```bash
 git checkout -b notice/$(TZ=Asia/Seoul date +%F)
 git add data && git commit -m "공지 후보 $(TZ=Asia/Seoul date +%F): <자료> <요약>"
 git push -u origin HEAD
 gh api -X POST $R/pulls -f base=main -f head=notice/YYYY-MM-DD \
-  -f title="공지 후보 YYYY-MM-DD: ERA5 외 N건" -F body=@<본문 파일> --jq '.html_url,.number'
+  -f title="[당일] 공지 후보 YYYY-MM-DD: ERA5 외 N건" -F body=@<본문 파일> --jq '.html_url,.number'
 ```
 
-PR 본문(한국어): 후보마다 `구분 · 자료 · 날짜 · 제목`, 왜 공지로 봤는지 한두 문장, 원문 링크.
+PR 본문(한국어): 후보마다 `구분 · 자료 · 날짜 · 제목`, 왜 공지로 봤는지 한두 문장, 원문 링크. 당일 PR에는 왜 급한지도 적습니다.
 맨 아래에 "승인하려면 Merge pull request → Confirm merge. 공지가 아니면 Close pull request." 를 적습니다.
-같은 날 두 번째 실행이라 브랜치가 이미 있으면 그 브랜치에 커밋을 더하고 기존 PR을 씁니다.
+같은 날 두 번째 실행이라 당일 브랜치가 이미 있으면 그 브랜치에 커밋을 더하고 기존 PR을 씁니다.
 
 ### 6. `watch/digest.json` 쓰기 (매일, 후보가 없어도)
 
@@ -140,10 +168,12 @@ main으로 돌아와(`git checkout main && git pull --rebase origin main`) 아�
   "summary": "공지 페이지 135곳 중 4곳이 바뀌었고, 그중 1건을 새 공지 후보로 올렸습니다.",
   "watch": {"date": "changes.json의 date_kst", "checked": 135, "ok": 131, "changed": 4},
   "candidates": [
-    {"dataset": "ERA5", "dataset_id": "era5", "level": "warning", "date": "YYYY-MM-DD",
+    {"dataset": "ERA5", "dataset_id": "era5", "level": "warning", "urgent": true, "date": "YYYY-MM-DD",
      "title": "한국어 공지 제목", "source": "https://...", "why": "왜 공지인지 / 연구자 영향 한 문장"}
   ],
   "pr": {"url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/N", "number": N},
+  "weekly": {"url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/M", "number": M, "due": "YYYY-MM-DD", "items": ["candidates와 같은 형식"]},
+  "attention": ["운영자가 오늘 직접 봐야 할 일 (링크 포함)"],
   "pending": [{"url": "...", "title": "...", "opened": "YYYY-MM-DD"}],
   "ignored": [{"datasets": ["gpcp"], "url": "https://...", "reason": "메뉴 문구만 바뀜"}],
   "errors": [{"datasets": ["aphrodite"], "url": "https://...", "error": "HTTP 503", "fails": 3}],
@@ -151,7 +181,10 @@ main으로 돌아와(`git checkout main && git pull --rebase origin main`) 아�
 }
 ```
 
-- 후보가 없으면 `candidates: []`, `pr: null`.
+- `candidates`: **오늘 새로 찾은** 공지 후보 전부. 급한 것은 `"urgent": true`(`critical` 포함). 없으면 `[]`.
+- `pr`: 오늘의 당일 PR. 급한 후보가 없으면 `null`.
+- `weekly`: 열려 있는 주간 PR과 거기 모인 공지 **전체**(오늘 것 포함). 여러 개면 승인할 날이 가장 이른 것. 없으면 `null`. `due`는 승인할 월요일.
+- `attention`: 있으면 그날 운영자에게 메일이 갑니다. 원문을 못 본 중요 공지처럼 **오늘 꼭 봐야 할 것만** 적고, 같은 내용은 처음 한 번과 월요일에만 적습니다. 나머지는 `notes`에. 없으면 `[]`.
 - `pending`: 오늘 것을 포함해 아직 열려 있는 공지 후보 PR 전부 (위 열린 PR 목록 명령, `opened`는 `created_at`의 날짜).
 - `errors`: `changes.json`의 `errors` 그대로. 7일 넘게 실패한 주소는 새 공식 주소를 찾아보고, 찾았으면 `notes`에 "watch_urls 교체 제안: 옛 주소 → 새 주소"로 적습니다(직접 고치지 않음).
 

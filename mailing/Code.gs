@@ -4,16 +4,18 @@
  * 하는 일
  *  1) 사이트의 "알림 신청" 양식을 받아 구독자 시트에 저장하고 확인 메일을 보냅니다(이중 확인).
  *  2) 메일 속 링크로 신청 확인·수신 거부를 처리합니다(수신 거부 시 정보 즉시 삭제).
- *  3) 하루 한 번 사이트의 공지 목록(assets/notices.json, 영어판 en/assets/notices.json)을 확인해,
+ *  3) 매시간 사이트의 공지 목록(assets/notices.json, 영어판 en/assets/notices.json)을 확인해,
  *     새 공지를 해당 데이터셋·공지 구분을 고른 구독자에게만 묶어서 보냅니다.
+ *     중요 공지와 급한 주의 공지(urgent)는 바로, 나머지는 월요일 오전 10시부터 일주일치를 한 통으로 보냅니다.
  *  4) 사이트의 "데이터셋 제안" 양식을 받아 제안 시트에 저장하고 운영자에게 알립니다.
  *  5) 각 페이지의 "정보 오류 신고"를 받아 오류 신고 시트에 저장하고 운영자에게 알립니다.
  *  6) 사이트의 "의견 보내기" 양식을 받아 의견 시트에 저장하고 운영자에게 알립니다.
  *  7) 영어판(/en/)에서 신청한 사람에게는 확인 메일·알림 메일을 영어로 보냅니다(구독자 시트 lang 열).
  *  8) 매일 오전 5시 40분쯤, GitHub Actions '공지 페이지 점검'을 시작시킵니다(GitHub 예약 실행이 늦거나 빠지는 일이 잦아서).
- *  9) 매일 오전 9시, 자동 공지 점검 결과(watch/digest.json)를 운영자에게 요약 메일로 보냅니다.
+ *  9) 오전 9시, 자동 공지 점검 결과(watch/digest.json)를 운영자에게 요약 메일로 보냅니다.
+ *     월요일과, 급한 공지 후보·확인할 일·점검 실패가 있는 날에만 보냅니다.
  *     새 공지 후보는 GitHub PR로 올라오며, 운영자가 머지(승인)하면 사이트에 반영되고
- *     한 시간 안에(오전 8시~오후 9시 사이) 구독자에게 알림 메일이 나갑니다.
+ *     급한 공지는 한 시간 안에(오전 8시~오후 9시 사이), 나머지는 월요일에 구독자에게 알림 메일이 나갑니다.
  *
  * 설치: MAINTAINING.md 순서대로 setup()을 한 번 실행한 뒤 웹 앱으로 배포하세요.
  * 개인 Gmail 계정은 하루 발송 인원이 약 100명으로 제한됩니다.
@@ -27,6 +29,7 @@ var OWNER_EMAIL = 'data4researchers@gmail.com'; // 제안·오류 신고 알림�
 var SEND_OLD = false; // testSend 실행 때만 true (오래된 공지도 보냄)
 var OLD_DAYS = 30;  // 공지 날짜가 이보다 오래된 새 공지는 메일로 보내지 않음 (새 데이터셋 추가 시 과거 공지 일괄 발송 방지)
 var SEND_FROM = 8, SEND_UNTIL = 21; // 구독자 알림은 이 시간대(프로젝트 시간대, Asia/Seoul)에만 발송 — 밤에 승인해도 아침에 나감
+var WEEKLY_DAY = 1, WEEKLY_HOUR = 10; // 급하지 않은 공지를 모아 보내는 때: 월요일(1=월 … 7=일) 10시부터 그날 밤까지
 var DIGEST_HOUR = 9; // 운영자 요약 메일 시각
 var WATCH_HOUR = 5, WATCH_MINUTE = 40; // GitHub Actions '공지 페이지 점검' 시작 시각 (Apps Script는 ±15분 안에서 실행)
 var WATCH_DISPATCH_URL = 'https://api.github.com/repos/jhsim0928/climate-data-guide-kr/actions/workflows/watch.yml/dispatches';
@@ -64,6 +67,8 @@ var TXT = {
     prefsDatasets: '데이터셋', prefsLevels: '공지 구분', all: '전체', allDatasets: '전체 (앞으로 추가되는 데이터셋 포함)',
     digestSubject: function (n, crit) { return (crit ? '중요 공지 포함 · ' : '') + '새 공지 ' + n + '건'; },
     digestIntro: '고르신 데이터셋에 새 공지가 올라왔습니다.',
+    weeklySubject: function (n) { return '주간 공지 모음 ' + n + '건'; },
+    weeklyIntro: '고르신 데이터셋에 지난 한 주 동안 올라온 공지를 모았습니다. 중요 공지와 급한 주의 공지는 올라온 날 바로 보내드립니다.',
     original: '원문 공지', page: ' 페이지',
     digestNote: '공지는 운영자가 공식 출처를 확인한 내용이지만, 분석·논문에 반영하기 전에는 원문 공지를 꼭 다시 확인해 주세요.',
     footer: function (unsub, subPage) {
@@ -91,6 +96,8 @@ var TXT = {
     prefsDatasets: 'Datasets', prefsLevels: 'Notice levels', all: 'All', allDatasets: 'All (including datasets added later)',
     digestSubject: function (n, crit) { return (crit ? 'Includes critical notice · ' : '') + n + ' new notice' + (n > 1 ? 's' : ''); },
     digestIntro: 'New notices have been posted for the datasets you follow.',
+    weeklySubject: function (n) { return 'Weekly digest · ' + n + ' notice' + (n > 1 ? 's' : ''); },
+    weeklyIntro: 'These are the past week\'s notices for the datasets you follow. Critical notices and urgent warnings are sent on the day they are posted.',
     original: 'Original notice', page: ' page',
     digestNote: 'Notices are checked against official sources by the maintainer, but please re-read the original announcement before acting on it in an analysis or paper.',
     footer: function (unsub, subPage) {
@@ -134,8 +141,8 @@ function setupTriggers() {
   ScriptApp.newTrigger('startWatch').timeBased().everyDays(1).atHour(WATCH_HOUR).nearMinute(WATCH_MINUTE).create();
   ScriptApp.newTrigger('checkNotices').timeBased().everyHours(1).create();
   ScriptApp.newTrigger('dailyDigest').timeBased().everyDays(1).atHour(DIGEST_HOUR).nearMinute(0).create();
-  Logger.log('예약 완료: 공지 페이지 점검 매일 ' + WATCH_HOUR + '시 ' + WATCH_MINUTE + '분쯤, 공지 확인 매시간, 운영자 요약 매일 ' + DIGEST_HOUR +
-    '시. 요약 받을 주소: ' + digestRecipients_().join(', ') +
+  Logger.log('예약 완료: 공지 페이지 점검 매일 ' + WATCH_HOUR + '시 ' + WATCH_MINUTE + '분쯤, 공지 확인 매시간, 운영자 요약 ' + DIGEST_HOUR +
+    '시(월요일과 급한 일이 있는 날). 요약 받을 주소: ' + digestRecipients_().join(', ') +
     (PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN') ? '' : ' / 주의: 스크립트 속성 GITHUB_TOKEN이 없어 점검 시작은 건너뜁니다.'));
 }
 
@@ -390,6 +397,17 @@ function checkNotices() {
     if (!fresh.length) return;
   }
 
+  // 중요 공지와 급한 주의 공지(YAML의 urgent: true)는 바로, 나머지는 월요일에 모아서 보냄.
+  // 미룬 공지는 발송 기록에 적지 않으므로 다음 실행 때 다시 '새 공지'로 잡힘
+  var props = PropertiesService.getScriptProperties();
+  if (SEND_OLD) fresh = fresh.filter(function (n) { return n.key === TEST_KEY; });  // testSend: 시험 공지만
+  else if (!isWeeklyTime_(hour) && !props.getProperty('WEEKLY_RETRY')) {
+    var held = fresh.filter(function (n) { return !isUrgent_(n); }).length;
+    if (held) Logger.log('급하지 않은 공지 ' + held + '건은 월요일 메일로 미룹니다');
+    fresh = fresh.filter(isUrgent_);
+  }
+  if (!fresh.length) return;
+
   var subs = SpreadsheetApp.getActive().getSheetByName(SHEET_SUBS).getDataRange().getValues().slice(1)
     .filter(function (r) { return r[3] === 'active'; });
   var plan = [];
@@ -403,6 +421,8 @@ function checkNotices() {
   });
 
   if (plan.length > MailApp.getRemainingDailyQuota()) {
+    // 월요일치가 다음 주로 밀리지 않도록, 급하지 않은 공지가 섞여 있으면 요일과 관계없이 다시 시도하게 표시
+    if (fresh.some(function (n) { return !isUrgent_(n); })) props.setProperty('WEEKLY_RETRY', '1');
     // 오늘 보낼 수 있는 인원을 넘으면 보내지 않고 운영자에게 알린 뒤 내일 다시 시도
     MailApp.sendEmail(OWNER_EMAIL || Session.getEffectiveUser().getEmail(), '[' + TXT.ko.site + '] 알림 발송 보류',
       '오늘 남은 발송 한도(' + MailApp.getRemainingDailyQuota() + '명)보다 받을 사람(' + plan.length +
@@ -414,15 +434,22 @@ function checkNotices() {
     var items = x.lang === 'en' ? x.items.map(function (n) { return enByKey[n.key] || n; }) : x.items;
     var crit = items.some(function (n) { return n.level === 'critical'; });
     var t = T_(x.lang);
-    sendMail_(x.email, '[' + t.site + '] ' + t.digestSubject(items.length, crit),
-      noticesHtml_(items, x.lang) + footer_(x.token, x.lang), x.lang);
+    var weekly = !items.some(isUrgent_);
+    sendMail_(x.email, '[' + t.site + '] ' + (weekly ? t.weeklySubject(items.length) : t.digestSubject(items.length, crit)),
+      noticesHtml_(items, x.lang, weekly) + footer_(x.token, x.lang), x.lang);
   });
   var now = new Date();
   fresh.forEach(function (n) {
     var count = plan.filter(function (x) { return x.items.indexOf(n) !== -1; }).length;
     sentSh.appendRow([n.key, now, count]);
   });
+  props.deleteProperty('WEEKLY_RETRY');
 }
+
+// 바로 보낼 공지: 중요(critical) 전부 + 급한 주의(urgent)
+function isUrgent_(n) { return n.level === 'critical' || n.urgent === true; }
+function weekday_() { return Number(Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'u')); }  // 1=월 … 7=일
+function isWeeklyTime_(hour) { return weekday_() === WEEKLY_DAY && hour >= WEEKLY_HOUR; }
 
 function markAllAsSent_() {
   var sentSh = SpreadsheetApp.getActive().getSheetByName(SHEET_SENT);
@@ -439,7 +466,8 @@ function fetchNoticeFile_(url) {
   return JSON.parse(res.getContentText());
 }
 
-// ── 매일 9시: 운영자에게 자동 공지 점검 요약 ─────────────────
+// ── 9시: 운영자에게 자동 공지 점검 요약 ───────────────────
+// 매일 실행되지만 월요일, 급한 공지 후보나 확인할 일(attention)이 있는 날, 점검 결과가 없는 날에만 메일을 보냅니다.
 // 새벽(05:40쯤) GitHub Actions가 공지 페이지 변경을 찾고(watch/changes.json), 08시쯤 Claude 점검이 진짜 공지를 골라
 // 공지 후보 PR과 watch/digest.json을 만듭니다. 이 함수는 그 결과를 메일로 정리해 보냅니다.
 function digestRecipients_() {
@@ -467,7 +495,12 @@ function dailyDigest() {
   };
   var html = '', subject;
   var fresh = d && d.date === today;
-  var cands = (fresh && d.candidates) || [];
+  var cands = ((fresh && d.candidates) || []).filter(isUrgent_);   // 당일 공지 후보 (나머지는 주간 PR에 쌓임)
+  var attention = (fresh && d.attention) || [];
+  var monday = weekday_() === WEEKLY_DAY;
+  var week = (fresh && d.weekly) || null;
+  var weekItems = (week && week.items) || [];
+  if (fresh && !monday && !cands.length && !attention.length) { Logger.log('급한 일이 없어 운영자 요약을 보내지 않습니다'); return; }
   var pending = (d && d.pending) || [];
 
   if (!fresh) {
@@ -476,12 +509,18 @@ function dailyDigest() {
       (d ? '마지막 점검: ' + esc_(d.date) : esc_(err || '결과 파일을 읽지 못했습니다')) +
       '<br>GitHub Actions의 "공지 페이지 점검"이나 Claude의 예약 작업이 실패했을 수 있습니다. Claude에게 "오늘 공지 점검이 안 됐어"라고 알려 주세요.');
   } else {
-    subject = '[운영] ' + today + ' 공지 점검 — ' + (cands.length ? '새 공지 후보 ' + cands.length + '건, 승인 필요' : '새 공지 없음');
+    var parts = [];
+    if (cands.length) parts.push('급한 공지 후보 ' + cands.length + '건, 승인 필요');
+    if (monday && weekItems.length) parts.push('주간 공지 ' + weekItems.length + '건, 승인 필요');
+    if (attention.length) parts.push('확인할 일 ' + attention.length + '건');
+    subject = '[운영] ' + today + ' 공지 점검 — ' + (parts.join(' · ') || '새 공지 없음');
+    if (attention.length) html += box('#fff8e1', '<b>확인해 주세요</b><ul style="margin:6px 0 0">' +
+      attention.map(function (x) { return '<li>' + esc_(x) + '</li>'; }).join('') + '</ul>');
     if (d.summary) html += '<p style="font-size:15px">' + esc_(d.summary) + '</p>';
   }
 
-  if (cands.length) {
-    html += '<h3 style="margin:22px 0 6px">새 공지 후보</h3>' + cands.map(function (n) {
+  var candHtml = function (list) {
+    return list.map(function (n) {
       var c = colors[n.level] || '#999';
       return '<div style="border-left:4px solid ' + c + ';padding:8px 14px;margin:12px 0">' +
         '<div style="font-size:13px;color:' + c + ';font-weight:bold">' + (lvName[n.level] || esc_(n.level)) + ' · ' + esc_(n.dataset || n.dataset_id) + ' · ' + esc_(n.date || '') + '</div>' +
@@ -489,6 +528,9 @@ function dailyDigest() {
         (n.why ? '<div style="font-size:14px;color:#333">' + esc_(n.why) + '</div>' : '') +
         '<div style="font-size:13px;margin-top:6px"><a href="' + esc_(n.source) + '">원문 공지</a></div></div>';
     }).join('');
+  };
+  if (cands.length) {
+    html += '<h3 style="margin:22px 0 6px">급한 공지 후보 (승인하면 바로 발송)</h3>' + candHtml(cands);
     if (d.pr && d.pr.url) {
       html += box('#e8f4f8', '<b>승인 방법</b><br>아래 버튼 → GitHub 페이지 맨 아래 <b>Merge pull request</b> → <b>Confirm merge</b>.<br>' +
         '승인하면 몇 분 뒤 사이트에 올라가고, 한 시간 안에(오전 8시~오후 9시) 해당 자료를 구독한 사람에게 알림 메일이 나갑니다.<br>' +
@@ -496,8 +538,18 @@ function dailyDigest() {
         '<p style="margin:12px 0 0">' + btn(d.pr.url, '검토하고 승인하기') + '</p>');
     }
   }
+  if (weekItems.length && week.url) {
+    if (monday) {
+      html += '<h3 style="margin:22px 0 6px">이번 주 공지 모음 (' + weekItems.length + '건)</h3>' + candHtml(weekItems) +
+        box('#e8f4f8', '<b>승인 방법</b><br>아래 버튼 → <b>Merge pull request</b> → <b>Confirm merge</b>.<br>' +
+          '오전 ' + WEEKLY_HOUR + '시 전에 승인하면 ' + WEEKLY_HOUR + '시 무렵, 그 뒤에 승인하면 한 시간 안에(오후 9시까지) 구독자에게 한 통으로 나갑니다. 오늘을 넘기면 다음 월요일에 나갑니다.' +
+          '<p style="margin:12px 0 0">' + btn(week.url, '주간 공지 승인하기') + '</p>');
+    } else {
+      html += '<p style="color:#555">다음 월요일에 보낼 공지 ' + weekItems.length + '건이 <a href="' + esc_(week.url) + '">주간 PR</a>에 모여 있습니다. 지금은 승인하지 않아도 됩니다.</p>';
+    }
+  }
 
-  var older = pending.filter(function (p) { return !(d && d.pr && p.url === d.pr.url); });
+  var older = pending.filter(function (p) { return !(d && d.pr && p.url === d.pr.url) && !(week && p.url === week.url); });
   if (older.length) {
     html += '<h3 style="margin:22px 0 6px">아직 승인하지 않은 공지 후보</h3><ul>' + older.map(function (p) {
       return '<li><a href="' + esc_(p.url) + '">' + esc_(p.title) + '</a>' + (p.opened ? ' (' + esc_(p.opened) + ')' : '') + '</li>';
@@ -524,7 +576,7 @@ function dailyDigest() {
       ' · 바뀐 곳 ' + (d.watch.changed || 0) + ' · 점검 ' + esc_(d.watch.date || '') + '</p>';
   }
   var subs = null;
-  try { subs = subscriberStats_(); html += subs.html; } catch (e) { html += '<p style="color:#888">구독자 현황을 읽지 못했습니다: ' + esc_(String(e)) + '</p>'; }
+  try { subs = subscriberStats_(monday ? 7 : 1); html += subs.html; } catch (e) { html += '<p style="color:#888">구독자 현황을 읽지 못했습니다: ' + esc_(String(e)) + '</p>'; }
   html += '<p style="color:#888;font-size:12px">이 메일은 운영자에게만 가는 요약입니다. 구독자 메일은 승인한 공지만 나갑니다. 구독자 현황은 숫자만 싣고 이메일 주소는 싣지 않습니다(주소는 구글 시트에서 확인).</p>';
   if (subs && subs.newCount) subject += ' · 새 구독 ' + subs.newCount + '명';
 
@@ -538,10 +590,10 @@ var PROFILE_LABEL = {
   role: { undergrad: '학부생', masters: '석사과정', phd: '박사과정', postdoc: '박사후연구원', professor: '교수', researcher: '연구원', engineer: '실무자·엔지니어', other: '기타' },
   field: { atmosphere: '대기', ocean: '해양', cryosphere: '해빙·극지', remote_sensing: '원격탐사', climate_model: '기후 모델링', hydrology: '수문·육상', other: '기타' }
 };
-function subscriberStats_() {
+function subscriberStats_(days) {
   var ss = SpreadsheetApp.getActive();
   var rows = ss.getSheetByName(SHEET_SUBS).getDataRange().getValues().slice(1);
-  var since = Date.now() - 24 * 3600 * 1000;
+  var since = Date.now() - days * 24 * 3600 * 1000;
   var t = function (v) { var x = new Date(v).getTime(); return isNaN(x) ? 0 : x; };
   var active = rows.filter(function (r) { return r[3] === 'active'; });
   var pending = rows.filter(function (r) { return r[3] === 'pending'; });
@@ -571,7 +623,7 @@ function subscriberStats_() {
     '<table style="border-collapse:collapse;font-size:14px">' +
     '<tr><td style="' + cell + '">구독 중</td><td style="' + cell + ';font-weight:bold">' + active.length + '명</td><td style="' + cell + ';color:#777">한국어 ' + (active.length - en) + ' · 영어 ' + en + '</td></tr>' +
     '<tr><td style="' + cell + '">확인 대기</td><td style="' + cell + '">' + pending.length + '명</td><td style="' + cell + ';color:#777">확인 메일 링크를 아직 안 누름 (30일 뒤 자동 삭제)</td></tr>' +
-    '<tr><td style="' + cell + '">지난 24시간</td><td style="' + cell + ';font-weight:bold" colspan="2">새 신청 ' + newReq.length + ' · 확인 완료 ' + newConf.length + ' · 설정 변경 ' + changed.length + ' · 수신 거부 ' + unsub + '</td></tr>' +
+    '<tr><td style="' + cell + '">' + (days > 1 ? '지난 ' + days + '일' : '지난 24시간') + '</td><td style="' + cell + ';font-weight:bold" colspan="2">새 신청 ' + newReq.length + ' · 확인 완료 ' + newConf.length + ' · 설정 변경 ' + changed.length + ' · 수신 거부 ' + unsub + '</td></tr>' +
     '</table>';
   if (active.length) {
     html += '<p style="font-size:13px;color:#555;margin:8px 0 0">소속: ' + esc_(tally(active, 9, PROFILE_LABEL.org)) +
@@ -602,10 +654,10 @@ function prefsHtml_(datasets, levels, lang) {
     esc_(datasets === 'all' ? t.allDatasets : datasets) + '<br>' + t.prefsLevels + ': ' + esc_(lv) + '</p>';
 }
 
-function noticesHtml_(items, lang) {
+function noticesHtml_(items, lang, weekly) {
   var t = T_(lang);
   var colors = { critical: '#c62828', warning: '#b26a00', info: '#546e7a' };
-  return '<p>' + t.digestIntro + '</p>' + items.map(function (n) {
+  return '<p>' + (weekly ? t.weeklyIntro : t.digestIntro) + '</p>' + items.map(function (n) {
     return '<div style="border-left:4px solid ' + (colors[n.level] || '#999') + ';padding:8px 14px;margin:14px 0">' +
       '<div style="font-size:13px;color:' + (colors[n.level] || '#999') + ';font-weight:bold">' +
       (t.level[n.level] || n.level) + ' · ' + esc_(n.dataset_name) + ' · ' + esc_(n.date) + '</div>' +
