@@ -300,7 +300,9 @@ transitions:
         after: "FLDAS_NOAHMP01_CR_GL_D·_M·_MC, FLDAS_NOAHMP01_CS_GL_D·_M·_MC, FLDAS_NOAHMP01_CSP_GL_D·_M"
     impacts:
       - "Noah 3.6 전지구 자료를 쓰고 있다면 2027년 6월 30일 전에 필요한 파일을 받아 두고, FLDAS3가 공개되면 short name을 바꾸세요."
-    source: https://www.earthdata.nasa.gov/data/alerts-outages/production-fldas-global-noah-3.6-datasets-end-january-1-2027
+    sources:
+      - name: NASA Earthdata 공지 (2026-12-04)
+        url: https://www.earthdata.nasa.gov/data/alerts-outages/production-fldas-global-noah-3.6-datasets-end-january-1-2027
   - from: FLDAS 중앙아시아 Noah 3.6 일자료 (FLDAS_NOAH001_G_CA_D)
     to: FLDAS2 중앙아시아 Noah-MP 일자료 (FLDAS_NOAHMP001_G_CA_D)
     status: completed

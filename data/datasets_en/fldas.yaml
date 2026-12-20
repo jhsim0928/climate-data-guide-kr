@@ -289,7 +289,9 @@ transitions:
         after: "FLDAS_NOAHMP01_CR_GL_D, _M, _MC; FLDAS_NOAHMP01_CS_GL_D, _M, _MC; FLDAS_NOAHMP01_CSP_GL_D, _M"
     impacts:
       - "If you use the global Noah 3.6 data, download the files you need before June 30, 2027, and update short names once FLDAS3 is released."
-    source: https://www.earthdata.nasa.gov/data/alerts-outages/production-fldas-global-noah-3.6-datasets-end-january-1-2027
+    sources:
+      - name: NASA Earthdata alert (2026-12-04)
+        url: https://www.earthdata.nasa.gov/data/alerts-outages/production-fldas-global-noah-3.6-datasets-end-january-1-2027
   - from: FLDAS Central Asia Noah 3.6 daily (FLDAS_NOAH001_G_CA_D)
     to: FLDAS2 Central Asia Noah-MP daily (FLDAS_NOAHMP001_G_CA_D)
     status: completed
