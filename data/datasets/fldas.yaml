@@ -13,8 +13,10 @@ order: 21
 domains: [육지, 수문]
 provider: NASA GSFC 수문과학연구실(HSL) / GES DISC (FEWS NET 지원)
 
-status: active
+status: deprecated
 status_note: >-
+  전지구 Noah 3.6 월자료(최종·예비·편차·기후값)는 2027년 1월 1일 생산이 끝나고 2027년 6월 30일 이후 폐기될 예정이며, 대체 자료 FLDAS3-Global Noah-MP는 공지(2026-12-04) 기준 아직 공개 전입니다.
+  중앙아시아 Noah-MP 일자료는 이 공지의 대상이 아닙니다.
   전지구 Noah 0.1° 월자료는 최종판(MERRA-2·CHIRPS, 1982년~)과 예비판(GDAS·CHIRPS-Prelim, 2019년~)이 매달 갱신되고, 중앙아시아 Noah-MP 0.01° 일자료는 하루 지연으로 매일 나옵니다.
   2026-10-13 확인 시 최종판은 2026년 8월, 예비판은 2026년 9월, 중앙아시아 일자료는 2026년 10월 11일까지 있습니다.
   아프리카 지역판(2019년 폐기)과 중앙아시아 Noah 3.6 일자료(2023-10-01 생산 종료)는 더 이상 제공되지 않으며, 자료를 받는 GES DISC 온프레미스 서버(hydro1)는 2026년 9월 30일 이후 닫힐 수 있습니다.
@@ -283,6 +285,22 @@ citations:
     the Goddard Earth Sciences (GES) Data and Information Services Center (DISC)."를 넣어 달라고 요청합니다.
 
 transitions:
+  - from: FLDAS 전지구 Noah 3.6 월자료 (FLDAS_NOAH01_C_GL_M 등 4종)
+    to: FLDAS3-Global Noah-MP (FLDAS_NOAHMP01_*)
+    status: planned
+    date: "2027-01"
+    summary: >-
+      NASA Earthdata는 전지구 Noah 3.6 자료의 생산을 2027년 1월 1일 끝내고 2027년 6월 30일 이후 폐기한다고 알렸습니다. 대체 자료 FLDAS3-Global Noah-MP는 공지(2026-12-04) 기준 아직 공개 전입니다.
+    changes:
+      - aspect: 지면 모델
+        before: Noah 3.6
+        after: Noah-MP
+      - aspect: short name
+        before: "FLDAS_NOAH01_C_GL_M, FLDAS_NOAH01_CP_GL_M, FLDAS_NOAH01_C_GL_MA, FLDAS_NOAH01_C_GL_MC"
+        after: "FLDAS_NOAHMP01_CR_GL_D·_M·_MC, FLDAS_NOAHMP01_CS_GL_D·_M·_MC, FLDAS_NOAHMP01_CSP_GL_D·_M"
+    impacts:
+      - "Noah 3.6 전지구 자료를 쓰고 있다면 2027년 6월 30일 전에 필요한 파일을 받아 두고, FLDAS3가 공개되면 short name을 바꾸세요."
+    source: https://www.earthdata.nasa.gov/data/alerts-outages/production-fldas-global-noah-3.6-datasets-end-january-1-2027
   - from: FLDAS 중앙아시아 Noah 3.6 일자료 (FLDAS_NOAH001_G_CA_D)
     to: FLDAS2 중앙아시아 Noah-MP 일자료 (FLDAS_NOAHMP001_G_CA_D)
     status: completed
@@ -334,6 +352,14 @@ transitions:
         url: https://docserver.gesdisc.eosdis.nasa.gov/public/project/hydrology/README_FLDAS.pdf
 
 notices:
+  - date: "2026-12-04"
+    level: critical
+    title: 전지구 Noah 3.6 월자료 생산 종료 (2027년 1월 1일) — FLDAS3 Noah-MP로 대체 예정
+    body: >-
+      NASA Earthdata는 FLDAS 전지구 Noah 3.6 자료의 생산을 2027년 1월 1일 끝내고, 2027년 6월 30일 이후 자료를 폐기(decommission)한다고 알렸습니다.
+      대상은 예비판(FLDAS_NOAH01_CP_GL_M), 최종판(FLDAS_NOAH01_C_GL_M), 월 편차(FLDAS_NOAH01_C_GL_MA), 월 기후값(FLDAS_NOAH01_C_GL_MC)입니다.
+      대체 자료 FLDAS3-Global Noah-MP는 공지 기준으로 아직 공개 전입니다. 공지는 마지막 자료가 몇 월분인지 밝히지 않았으니, 필요한 자료는 폐기 전에 받아 두세요.
+    source: https://www.earthdata.nasa.gov/data/alerts-outages/production-fldas-global-noah-3.6-datasets-end-january-1-2027
   - date: "2026-12-09"
     level: warning
     title: GES DISC 웹사이트·헬프데스크 메일 종료 — Earthdata로 이전 (12월 16일)
@@ -390,4 +416,4 @@ watch_urls:
   - https://ldas.gsfc.nasa.gov/fldas/models/central-asia
   - https://docserver.gesdisc.eosdis.nasa.gov/public/project/hydrology/README_FLDAS.pdf
 
-last_verified: "2026-12-13"
+last_verified: "2026-12-20"
