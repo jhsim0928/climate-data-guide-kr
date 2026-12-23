@@ -1,96 +1,186 @@
 {
-  "date": "2026-12-22",
-  "reviewed_at": "2026-12-22T08:22:00+09:00",
-  "summary": "공지 페이지 276곳 중 25곳이 바뀌었지만 새 공지 후보는 없습니다(ESA SSS CCI v6.3 기록 변화 1건은 운영자 확인 필요). 직접 확인 대상(NASA Earthdata 공지·MERRA-2 소식·CERA-20C·GES DISC API)은 12:50 점검에서도 크롬 도구가 없고 WebFetch가 모두 거절돼 확인하지 못했습니다(12/19부터 나흘째 미확인).",
+  "date": "2026-12-23",
+  "reviewed_at": "2026-12-23T08:50:46+09:00",
+  "summary": "공지 페이지 274곳 중 29곳이 바뀌었고, 크롬 직접 확인을 더해 새 공지 4건(자료 5개)을 후보로 올렸습니다. 급한 2건(CS3SMOS 생산 중단, ICESat-2 Quick Look 중단)은 당일 PR #61, 나머지 2건은 주간 PR #59(12/28 승인)에 더했습니다.",
   "watch": {
-    "date": "2026-12-22",
-    "checked": 276,
-    "ok": 238,
-    "changed": 25
+    "date": "2026-12-23",
+    "checked": 274,
+    "ok": 231,
+    "changed": 29
   },
-  "candidates": [],
-  "pr": null,
-  "weekly": null,
-  "attention": [
-    "직접 확인 불가(12/19부터 나흘째): 이 세션에 크롬(Claude in Chrome) 도구가 없고 WebFetch는 권한 요청 무응답(PROVENANCE_REQUIRED)으로 모두 거절돼 NASA Earthdata 공지(https://www.earthdata.nasa.gov/data/alerts-outages)·MERRA-2 소식·CERA-20C·GES DISC 공지와 보류 중인 MODIS V7·CALIPSO PSC·MODIS 홍수지도(MCDWD) 중단 원문을 보지 못했습니다. 브라우저로 직접 보시거나 예약 작업의 웹 열기 권한(earthdata.nasa.gov, disc.gsfc.nasa.gov, ecmwf.int, catalogue.ceda.ac.uk)을 허용해 주세요."
-  ],
-  "pending": [],
-  "ignored": [
+  "candidates": [
     {
-      "datasets": [
-        "airs"
-      ],
-      "url": "https://aqua.nasa.gov/",
-      "reason": "NASA 사이트 공통 메뉴·뉴스 목록(남극 풍선 발사, 화성 사진)만 바뀜"
+      "dataset": "CS3SMOS",
+      "dataset_id": "cs3smos",
+      "level": "warning",
+      "urgent": true,
+      "date": "2026-12-22",
+      "title": "Copernicus Marine 해빙 두께 준실시간 제품(SEAICE_GLO_PHY_L4_NRT_011_014) 생산 일시 중단 — 2026-12-16 이후 배포분 품질 저하",
+      "source": "https://marine.copernicus.eu/user-corner/user-notification-service",
+      "why": "CS3SMOS 준실시간 배포 제품의 생산이 멈췄고 12/16 이후 받은 자료가 품질 저하라서, 이미 받은 자료를 쓰지 말아야 할 수 있는 급한 공지입니다(11/24 배포 지연 공지와 다른 사건)."
     },
+    {
+      "dataset": "ICESat-2",
+      "dataset_id": "icesat2-sit",
+      "level": "warning",
+      "urgent": true,
+      "date": "2026-12-22",
+      "title": "ICESat-2 Quick Look 자료(ATL07·ATL10·ATL20 등) 배포 중단 (2026-12-21부터, 재개 시점 미정)",
+      "source": "https://www.earthdata.nasa.gov/data/alerts-outages/icesat-2-quick-look-data-products-delayed",
+      "why": "사이트가 안내하는 최근 기간 Quick Look(ATL10QL·ATL20QL 등) 배포가 다음 월요일 전에 이미 멈춘 상태라 급한 공지입니다(10/29 공지와 다른 사건)."
+    },
+    {
+      "dataset": "GEMS (천리안 2B호)",
+      "dataset_id": "gems",
+      "level": "info",
+      "urgent": false,
+      "date": "2026-12-22",
+      "title": "GEMS L2·L4 산출물 새 판 공개 (2026-12-22부터, NO2 v4.1.0·HCHO v4.0.0·AERAOD v3.0.0 등)",
+      "source": "https://nesc.nier.go.kr/ko/html/board/bbs/24/select.do?bbsManageInnb=24&bbsInnb=701",
+      "why": "L2·L4 산출물 전체 판이 바뀌어 판 혼용 주의가 필요합니다."
+    },
+    {
+      "dataset": "CFSR / CFSv2",
+      "dataset_id": "cfsr-cfsv2",
+      "level": "info",
+      "urgent": false,
+      "date": "2026-12-22",
+      "title": "NOMADS 주소 이전 예고 — nomads.ncep.noaa.gov → nomads.hpc.noaa.gov (2027년 1월부터, 병행 운영)",
+      "source": "https://www.weather.gov/media/notification/pdf_2026/pns26-81_NOMADS_to_Cloud.pdf",
+      "why": "사이트가 받는 곳으로 안내하는 NOMADS 주소가 바뀔 예정입니다(날짜 미정·병행 운영)."
+    },
+    {
+      "dataset": "CORe",
+      "dataset_id": "core",
+      "level": "info",
+      "urgent": false,
+      "date": "2026-12-22",
+      "title": "NOMADS 주소 이전 예고 — nomads.ncep.noaa.gov → nomads.hpc.noaa.gov (2027년 1월부터, 병행 운영)",
+      "source": "https://www.weather.gov/media/notification/pdf_2026/pns26-81_NOMADS_to_Cloud.pdf",
+      "why": "사이트가 받는 곳으로 안내하는 NOMADS 주소가 바뀔 예정입니다(날짜 미정·병행 운영)."
+    }
+  ],
+  "pr": {
+    "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/61",
+    "number": 61
+  },
+  "weekly": {
+    "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/59",
+    "number": 59,
+    "due": "2026-12-28",
+    "items": [
+      {
+        "dataset": "MODIS LST (MOD11·MOD21)",
+        "dataset_id": "modis-lst",
+        "level": "info",
+        "urgent": false,
+        "date": "2026-12-07",
+        "title": "MODIS 지면 산출물 Version 7 단계적 공개 시작 — 지표면 온도·방출률은 표면 반사도 다음 차례",
+        "source": "https://www.earthdata.nasa.gov/data/alerts-outages/upcoming-release-version-7-modis-land-data-products",
+        "why": "modis-lst 사이트에는 '지면 C7 공개 일정 미확인'으로만 적혀 있어, LST&E가 V7 다음 공개 대상이고 V6.1이 전환 기간 유지된다는 공식 일정 안내가 새 정보입니다(어제 보류분, 원문 확인)."
+      },
+      {
+        "dataset": "CALIPSO",
+        "dataset_id": "calipso",
+        "level": "info",
+        "urgent": false,
+        "date": "2026-12-10",
+        "title": "CALIPSO 극성층권구름(PSC) L2 산출물 V4.00·보조 자료 V1.00 공개 (잠정판)",
+        "source": "https://www.earthdata.nasa.gov/data/alerts-outages/calipso-lidar-level-2-polar-stratospheric-cloud-psc-products-now-available",
+        "why": "CALIPSO 자료에 새 L2 산출물(PSC V4.00)이 생겼고 잠정판 주의 사항이 있어 사용자가 알아야 합니다(어제 보류분, 원문 확인)."
+      },
+      {
+        "dataset": "GEMS (천리안 2B호)",
+        "dataset_id": "gems",
+        "level": "info",
+        "urgent": false,
+        "date": "2026-12-22",
+        "title": "GEMS L2·L4 산출물 새 판 공개 (2026-12-22부터, NO2 v4.1.0·HCHO v4.0.0·AERAOD v3.0.0 등)",
+        "source": "https://nesc.nier.go.kr/ko/html/board/bbs/24/select.do?bbsManageInnb=24&bbsInnb=701",
+        "why": "L2·L4 산출물 전체 판이 바뀌어 판 혼용 주의가 필요합니다."
+      },
+      {
+        "dataset": "CFSR / CFSv2",
+        "dataset_id": "cfsr-cfsv2",
+        "level": "info",
+        "urgent": false,
+        "date": "2026-12-22",
+        "title": "NOMADS 주소 이전 예고 — nomads.ncep.noaa.gov → nomads.hpc.noaa.gov (2027년 1월부터, 병행 운영)",
+        "source": "https://www.weather.gov/media/notification/pdf_2026/pns26-81_NOMADS_to_Cloud.pdf",
+        "why": "사이트가 받는 곳으로 안내하는 NOMADS 주소가 바뀔 예정입니다(날짜 미정·병행 운영)."
+      },
+      {
+        "dataset": "CORe",
+        "dataset_id": "core",
+        "level": "info",
+        "urgent": false,
+        "date": "2026-12-22",
+        "title": "NOMADS 주소 이전 예고 — nomads.ncep.noaa.gov → nomads.hpc.noaa.gov (2027년 1월부터, 병행 운영)",
+        "source": "https://www.weather.gov/media/notification/pdf_2026/pns26-81_NOMADS_to_Cloud.pdf",
+        "why": "사이트가 받는 곳으로 안내하는 NOMADS 주소가 바뀔 예정입니다(날짜 미정·병행 운영)."
+      }
+    ]
+  },
+  "attention": [],
+  "pending": [
+    {
+      "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/61",
+      "title": "[당일] 공지 후보 2026-12-23: CS3SMOS 외 1건",
+      "opened": "2026-12-23"
+    },
+    {
+      "url": "https://github.com/jhsim0928/climate-data-guide-kr/pull/59",
+      "title": "[주간] 공지 후보 2026-12-28(월): 5건",
+      "opened": "2026-12-22"
+    }
+  ],
+  "ignored": [
     {
       "datasets": [
         "ascat",
         "osisaf-drift",
         "osisaf-sic"
       ],
-      "url": "https://osi-saf.eumetsat.int/community/list-of-service-messages",
-      "reason": "새 글(12/21)은 극지 해수면·해빙 표면온도(OSI-205-c, Metop-B) 배포 재개와 GOES-East·IASI 해수면온도 미제공 — 사이트의 해빙 농도·이동·해상풍 자료 아님"
+      "reason": "새 글이 GOES-East·IASI SST 재개(해수면온도 영역)로 해당 자료와 무관",
+      "url": "https://osi-saf.eumetsat.int/community/list-of-service-messages"
     },
     {
       "datasets": [
         "ascat"
       ],
-      "url": "https://scatterometer.knmi.nl/ascat_b_osi_25_prod/",
-      "reason": "갱신 시각 표시만 바뀜"
+      "reason": "갱신 시각 표시만 바뀜(c 제품 페이지도 같음)",
+      "url": "https://scatterometer.knmi.nl/ascat_b_osi_25_prod/"
     },
     {
       "datasets": [
-        "ascat"
+        "aura-mls"
       ],
-      "url": "https://scatterometer.knmi.nl/ascat_c_osi_25_prod/",
-      "reason": "갱신 시각 표시만 바뀜"
+      "reason": "논문 소개",
+      "url": "https://mls.jpl.nasa.gov/"
     },
     {
       "datasets": [
         "aura-mls",
-        "omi"
+        "omi",
+        "oco2"
       ],
-      "url": "https://science.nasa.gov/mission/aura/",
-      "reason": "NASA 사이트 공통 메뉴·뉴스 목록만 바뀜"
+      "reason": "오래된 기사 날짜 목록만 바뀜(OCO-2 미션 페이지도 같음)",
+      "url": "https://science.nasa.gov/mission/aura/"
     },
     {
       "datasets": [
-        "berkeley-earth"
+        "berkeley-earth",
+        "soda4"
       ],
-      "url": "https://essd.copernicus.org/preprints/essd-2026-412/",
-      "reason": "논문 조회수·갱신일만 바뀜"
-    },
-    {
-      "datasets": [
-        "calipso"
-      ],
-      "url": "https://science.nasa.gov/mission/calipso/",
-      "reason": "NASA 사이트 공통 메뉴·뉴스 목록만 바뀜"
-    },
-    {
-      "datasets": [
-        "ceres-ebaf",
-        "ceres-syn1deg"
-      ],
-      "url": "https://ceres.larc.nasa.gov/data/",
-      "reason": "SSF(Level 2) 제품 설명 툴팁 문구만 바뀜(Terra 대기 입력 GEOS-5.4.1→MERRA-2 설명) — 사이트의 EBAF·SYN1deg 공지 아님"
-    },
-    {
-      "datasets": [
-        "cfsr-cfsv2",
-        "core",
-        "ncep-ncar-r1"
-      ],
-      "url": "https://www.weather.gov/notification/",
-      "reason": "새 SCN26-110~115는 P-ETSS 해일 모델, 공항 TAF, HRRR NOMADS 산출물, 수문 토의·홍수 전망, 그래픽 사이트 관련 — CFSv2·재분석 자료 아님"
+      "reason": "논문 조회수 변화(egusphere 페이지도 같음)",
+      "url": "https://essd.copernicus.org/preprints/essd-2026-412/"
     },
     {
       "datasets": [
         "cfsr-cfsv2"
       ],
-      "url": "https://gdex.ucar.edu/datasets/d094000/",
-      "reason": "자료 기간·용량 정기 갱신만 바뀜"
+      "reason": "정기 갱신으로 기간·용량 숫자만 바뀜",
+      "url": "https://gdex.ucar.edu/datasets/d094000/"
     },
     {
       "datasets": [
@@ -102,8 +192,33 @@
         "persiann-cdr",
         "woa23"
       ],
-      "url": "https://www.ncei.noaa.gov/alerts",
-      "reason": "새 알림 'SED Updates Paused'(12/21)는 폭풍 사건 데이터베이스(Storm Events Database) 갱신 중단 — 사이트 자료 아님"
+      "reason": "새 글 'SED Updates Paused'는 Storm Events Database 관련으로 해당 자료와 무관",
+      "url": "https://www.ncei.noaa.gov/alerts"
+    },
+    {
+      "datasets": [
+        "cobe-sst3"
+      ],
+      "reason": "페이지 갱신 날짜만 바뀜",
+      "url": "https://climatedataguide.ucar.edu/climate-data/sst-data-cobev3-centennial-situ-observation-based-estimates-version-3"
+    },
+    {
+      "datasets": [
+        "cs3smos"
+      ],
+      "reason": "자료 기간 표시만 바뀜(생산 중단은 ICE-834 후보로 처리)",
+      "url": "https://data.marine.copernicus.eu/product/SEAICE_GLO_PHY_L4_NRT_011_014/description"
+    },
+    {
+      "datasets": [
+        "duacs",
+        "esa-cci-sst",
+        "globcolour",
+        "glorys12",
+        "topaz4b"
+      ],
+      "reason": "제품 로드맵 페이지들의 'Last update' 날짜만 바뀜",
+      "url": "https://marine.copernicus.eu/user-corner/product-roadmap/transition-information"
     },
     {
       "datasets": [
@@ -113,120 +228,62 @@
         "ostia",
         "topaz4b"
       ],
-      "url": "https://marine.copernicus.eu/user-corner/user-notification-service",
-      "reason": "새 알림 ICE-833(SEAICE_ARC_SEAICE_L4_NRT_OBSERVATIONS 지연)·WAV-321(WAVE_GLO_PHY_SWH_L3_NRT 중단)은 사이트에 없는 제품"
-    },
-    {
-      "datasets": [
-        "ecco-v4"
-      ],
-      "url": "https://mailman.mit.edu/pipermail/ecco-support/",
-      "reason": "보관함 용량 표시만 바뀜"
+      "reason": "새 글 ICE-834는 cs3smos 제품이라 이 자료들과 무관(cs3smos 후보로 처리)",
+      "url": "https://marine.copernicus.eu/user-corner/user-notification-service"
     },
     {
       "datasets": [
         "gimms-ndvi"
       ],
-      "url": "https://zenodo.org/records/8253971",
-      "reason": "내려받기 용량 통계만 바뀜"
+      "reason": "Zenodo 연말 지원 시간 배너·통계 숫자",
+      "url": "https://zenodo.org/records/8253971"
+    },
+    {
+      "datasets": [
+        "imerg",
+        "oco2"
+      ],
+      "reason": "'giovanni test alert' 시험 글",
+      "url": "https://disc.gsfc.nasa.gov/information/alerts"
     },
     {
       "datasets": [
         "merra2"
       ],
-      "url": "https://gmao.gsfc.nasa.gov/operations/status.php",
-      "reason": "정기 처리 현황 표의 시각만 바뀜"
+      "reason": "운영 상태 시각 표시만 바뀜",
+      "url": "https://gmao.gsfc.nasa.gov/operations/status.php"
     },
     {
       "datasets": [
-        "misr"
-      ],
-      "url": "https://science.nasa.gov/science-research/earth-science/terra-the-end-of-an-era",
-      "reason": "NASA 사이트 공통 메뉴·뉴스 목록만 바뀜"
-    },
-    {
-      "datasets": [
-        "modis-albedo"
-      ],
-      "url": "https://aqua.nasa.gov/announcements/aqua-status",
-      "reason": "NASA 사이트 공통 메뉴·뉴스 목록만 바뀜"
-    },
-    {
-      "datasets": [
-        "nsidc-cdr-sic"
-      ],
-      "url": "https://nsidc.org/data/g02202/versions/6",
-      "reason": "인용 문구의 접속 날짜만 바뀜"
-    },
-    {
-      "datasets": [
-        "oco2"
-      ],
-      "url": "https://science.nasa.gov/mission/oco-2/",
-      "reason": "NASA 사이트 공통 메뉴·뉴스 목록만 바뀜"
-    },
-    {
-      "datasets": [
-        "omi"
-      ],
-      "url": "https://science.nasa.gov/missions/potential-evolution-of-the-aura-mission/",
-      "reason": "NASA 사이트 공통 메뉴·뉴스 목록만 바뀜"
-    },
-    {
-      "datasets": [
+        "nsidc-cdr-sic",
         "sea-ice-index"
       ],
-      "url": "https://nsidc.org/data/g02135/versions/4",
-      "reason": "인용 문구의 접속 날짜만 바뀜"
-    },
-    {
-      "datasets": [
-        "soda4"
-      ],
-      "url": "https://egusphere.copernicus.org/preprints/2025/egusphere-2025-3810/",
-      "reason": "논문 조회수만 바뀜"
+      "reason": "인용문 접속 날짜만 바뀜",
+      "url": "https://nsidc.org/data/g02202/versions/6"
     },
     {
       "datasets": [
         "tropomi"
       ],
-      "url": "https://dataspace.copernicus.eu/news",
-      "reason": "새 글은 Sentinel-1D 자료 중단(12/18)과 CDSE 웹 포털 30분 갱신(12/22 09:00~09:30 CET) — TROPOMI 자료 공지 아님, 포털 갱신은 짧고 이미 지나감"
+      "reason": "Sentinel-3B 달 보정 공지로 Sentinel-5P TROPOMI와 무관",
+      "url": "https://dataspace.copernicus.eu/news"
     },
     {
       "datasets": [
-        "viirs-ocean"
+        "ncep-ncar-r1"
       ],
-      "url": "https://www.nesdis.noaa.gov/news/cessation-of-suomi-national-polar-orbiting-partnership-s-npp-data-users-onafter-november-2-2026",
-      "reason": "사이드바 뉴스 목록(산타·우주 날씨 글)만 바뀜"
+      "reason": "NOMADS 주소 이전 예고는 갱신 종료된 자료라 제외(cfsr-cfsv2·core 후보로 처리)",
+      "url": "https://www.weather.gov/notification/"
     }
   ],
   "errors": [
-    {
-      "url": "https://asdc.larc.nasa.gov/project/CALIPSO",
-      "datasets": [
-        "calipso"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
-      "last_ok": "2026-12-19"
-    },
-    {
-      "url": "https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/cera-20c",
-      "datasets": [
-        "cera20c"
-      ],
-      "error": "HTTP 401 / HTTP 401 (브라우저) / 12:50 이후 재시도에서 WebFetch로 열림(저장 사본, 받은 시각 불명) — 공지·접근 변경 문구 없음, 최근 7일 여부는 날짜 표시가 없어 판단 불가",
-      "fails": 79,
-      "last_ok": null
-    },
     {
       "url": "https://spaces.awi.de/pages/viewrecentblogposts.action?key=SIRAL",
       "datasets": [
         "cryosat2-sit"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 36,
+      "fails": 37,
       "last_ok": "2026-11-18"
     },
     {
@@ -237,7 +294,7 @@
         "smos-sit"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 36,
+      "fails": 37,
       "last_ok": "2026-11-18"
     },
     {
@@ -246,17 +303,29 @@
         "cs3smos"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 36,
+      "fails": 37,
       "last_ok": "2026-11-18"
     },
     {
-      "url": "https://daac.ornl.gov/cgi-bin/dsviewer.pl?ds_id=2187",
+      "url": "https://podaac.jpl.nasa.gov/announcements",
       "datasets": [
-        "gimms-ndvi"
+        "ghrsst-mur",
+        "grace",
+        "smap-sss",
+        "swot"
       ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
+      "error": "SSLError: HTTPSConnectionPool(host='podaac.jpl.nasa.gov', port=443): Max retries exceeded with url: /announcements (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate v",
       "fails": 3,
-      "last_ok": "2026-12-19"
+      "last_ok": "2026-12-20"
+    },
+    {
+      "url": "https://podaac.jpl.nasa.gov/dataset/MUR-JPL-L4-GLOB-v4.1",
+      "datasets": [
+        "ghrsst-mur"
+      ],
+      "error": "SSLError: HTTPSConnectionPool(host='podaac.jpl.nasa.gov', port=443): Max retries exceeded with url: /dataset/MUR-JPL-L4-GLOB-v4.1 (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED",
+      "fails": 3,
+      "last_ok": "2026-12-20"
     },
     {
       "url": "https://nmsc.kma.go.kr/homepage/json/base/bbs/listBbs.do?bbsCd=00237",
@@ -264,35 +333,8 @@
         "gk2a"
       ],
       "error": "브라우저로도 본문이 비어 있음",
-      "fails": 72,
+      "fails": 73,
       "last_ok": null
-    },
-    {
-      "url": "https://www.earthdata.nasa.gov/data/alerts-outages",
-      "datasets": [
-        "gldas",
-        "imerg",
-        "modis-albedo",
-        "modis-burned-area",
-        "modis-landcover",
-        "modis-snow",
-        "viirs-albedo",
-        "viirs-burned-area"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저) / 재시도 WebFetch는 옛 저장 사본만 받음(공지 목록 최신 글 2025-05-20, MERRA-2 소식 최신 글 2026-04-14) — 최근 7일 공지 미확인, 크롬 도구 없음",
-      "fails": 3,
-      "last_ok": "2026-12-19"
-    },
-    {
-      "url": "https://oceancolor.gsfc.nasa.gov/data/reprocessing/",
-      "datasets": [
-        "goci",
-        "modis-ocean",
-        "viirs-ocean"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
-      "last_ok": "2026-12-19"
     },
     {
       "url": "https://gosat-gw.nies.go.jp/en/news/",
@@ -300,47 +342,8 @@
         "gosat"
       ],
       "error": "HTTP 404 / HTTP 404 (브라우저)",
-      "fails": 72,
+      "fails": 73,
       "last_ok": null
-    },
-    {
-      "url": "https://www.earthdata.nasa.gov/data/projects/merra-2/news",
-      "datasets": [
-        "merra2"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저) / 재시도 WebFetch는 옛 저장 사본만 받음(공지 목록 최신 글 2025-05-20, MERRA-2 소식 최신 글 2026-04-14) — 최근 7일 공지 미확인, 크롬 도구 없음",
-      "fails": 3,
-      "last_ok": "2026-12-19"
-    },
-    {
-      "url": "https://asdc.larc.nasa.gov/project/MISR",
-      "datasets": [
-        "misr"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 72,
-      "last_ok": null
-    },
-    {
-      "url": "https://ladsweb.modaps.eosdis.nasa.gov/learn/modis-to-viirs-transition",
-      "datasets": [
-        "modis-aerosol",
-        "modis-cloud",
-        "viirs-aerosol",
-        "viirs-cloud"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
-      "last_ok": "2026-12-19"
-    },
-    {
-      "url": "https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/MOD04_L2",
-      "datasets": [
-        "modis-aerosol"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
-      "last_ok": "2026-12-19"
     },
     {
       "url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-mcd64a1-061",
@@ -348,16 +351,7 @@
         "modis-burned-area"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
-      "last_ok": "2026-12-19"
-    },
-    {
-      "url": "https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/MOD06_L2",
-      "datasets": [
-        "modis-cloud"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
+      "fails": 4,
       "last_ok": "2026-12-19"
     },
     {
@@ -366,7 +360,7 @@
         "modis-et"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
+      "fails": 4,
       "last_ok": "2026-12-19"
     },
     {
@@ -376,7 +370,7 @@
         "modis-vi"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
+      "fails": 4,
       "last_ok": "2026-12-19"
     },
     {
@@ -385,7 +379,7 @@
         "modis-landcover"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
+      "fails": 4,
       "last_ok": "2026-12-19"
     },
     {
@@ -394,18 +388,17 @@
         "modis-lst"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
+      "fails": 4,
       "last_ok": "2026-12-19"
     },
     {
-      "url": "https://oceancolor.gsfc.nasa.gov/",
+      "url": "https://podaac.jpl.nasa.gov/SWOT-events/SWOT_events.html",
       "datasets": [
-        "modis-ocean",
-        "pace-oci"
+        "swot"
       ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
+      "error": "SSLError: HTTPSConnectionPool(host='podaac.jpl.nasa.gov', port=443): Max retries exceeded with url: /SWOT-events/SWOT_events.html (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED",
       "fails": 3,
-      "last_ok": "2026-12-19"
+      "last_ok": "2026-12-20"
     },
     {
       "url": "https://www.tropomi.eu/data-products/level-2-products",
@@ -413,26 +406,8 @@
         "tropomi"
       ],
       "error": "HTTP 404 / HTTP 404 (브라우저)",
-      "fails": 72,
+      "fails": 73,
       "last_ok": null
-    },
-    {
-      "url": "https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/AERDB_L2_VIIRS_NOAA20",
-      "datasets": [
-        "viirs-aerosol"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
-      "last_ok": "2026-12-19"
-    },
-    {
-      "url": "https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/AERDT_L2_VIIRS_NOAA20",
-      "datasets": [
-        "viirs-aerosol"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
-      "last_ok": "2026-12-19"
     },
     {
       "url": "https://doi.org/10.5067/VIIRS/VJ143MA3.002",
@@ -440,7 +415,7 @@
         "viirs-albedo"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
+      "fails": 4,
       "last_ok": "2026-12-19"
     },
     {
@@ -449,7 +424,7 @@
         "viirs-burned-area"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
+      "fails": 4,
       "last_ok": "2026-12-19"
     },
     {
@@ -460,25 +435,7 @@
         "viirs-vi"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
-      "last_ok": "2026-12-19"
-    },
-    {
-      "url": "https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/CLDPROP_L2_VIIRS_NOAA20",
-      "datasets": [
-        "viirs-cloud"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
-      "last_ok": "2026-12-19"
-    },
-    {
-      "url": "https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/CLDMSK_L2_VIIRS_NOAA20",
-      "datasets": [
-        "viirs-cloud"
-      ],
-      "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
+      "fails": 4,
       "last_ok": "2026-12-19"
     },
     {
@@ -487,7 +444,7 @@
         "viirs-lai"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
+      "fails": 4,
       "last_ok": "2026-12-19"
     },
     {
@@ -496,7 +453,7 @@
         "viirs-lst"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
+      "fails": 4,
       "last_ok": "2026-12-19"
     },
     {
@@ -505,7 +462,7 @@
         "viirs-lst"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
+      "fails": 4,
       "last_ok": "2026-12-19"
     },
     {
@@ -514,28 +471,19 @@
         "viirs-vi"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 3,
+      "fails": 4,
       "last_ok": "2026-12-19"
-    },
-    {
-      "url": "https://disc.gsfc.nasa.gov/api/alerts?page=1&size=10",
-      "datasets": [
-        "imerg",
-        "merra2",
-        "gpcp",
-        "oco2"
-      ],
-      "error": "재시도 WebFetch는 12/13 저장 사본만 받음(최신 글 12/9) — 12/14~12/22 공지 미확인",
-      "fails": 2
     }
   ],
   "notes": [
-    "운영자 확인 필요: CEDA SSS CCI 기관 목록(https://catalogue.ceda.ac.uk/record/party/4414/)에서 v6.3 기록 제목의 기간이 '2010 to 2023'에서 '2010 to 2024'로 바뀌었습니다(남반구 주간 1건은 아직 2023). 10/14 확인 때 v6.3은 미리보기(PREVIEW ONLY) 상태였고, 오늘 원문 기록을 열지 못해 정식 공개인지 확인하지 못했습니다. 공개됐다면 esa-cci-sss 새 버전 공지(info) 후보입니다.",
-    "직접 확인(12:50) 실패: 크롬 도구(mcp__claude-in-chrome__)가 이 세션에 없어 WebFetch로 넘어갔으나 Earthdata 공지 목록·MERRA-2 소식·CERA-20C·GES DISC 공지 API(size=40)와 개별 원문 4건(MODIS V7 공개 예고 12/7, MODIS V7 지표 반사도 공개 12/14, CALIPSO PSC 공개 12/10, MODIS 근실시간 홍수지도 MCDWD_L3_NRT 중단 12/16), CEDA SSS CCI 기록이 모두 PROVENANCE_REQUIRED로 거절됐습니다. '새 공지 없음'이 아니라 '미확인'입니다.",
-    "직접 확인 재시도(운영자 접속 중, WebFetch): GES DISC 공지 API는 12/13 저장 사본으로 열려 12/9까지의 글을 확인했습니다 — 'GES DISC 웹사이트·헬프데스크 메일 종료(12/16)'는 imerg·merra2 등에 이미 공지돼 있고, GPM GPROF L2/L3 V08A 회수(12/1)는 사이트에 없는 제품이라 넘어갑니다. CERA-20C 페이지는 열렸고 공지·접근 변경 문구가 없습니다. Earthdata 공지 목록(2025년 5월 사본)·MERRA-2 소식(2026년 4월 사본)은 옛 사본이라 미확인이며, 개별 원문 4건은 client_error로 열리지 않았습니다.",
-    "운영자 확인 필요(이어짐): MODIS 지면 Version 7 공개 예고(12/7)·지표 반사도 공개(12/14), CALIPSO PSC 산출물 공개(12/10) — 원문을 열지 못해 계속 보류합니다.",
-    "열린 공지 후보 PR(notice/*)과 주간 PR이 없습니다.",
-    "참고: 7일 넘게 실패한 주소(AWI 3곳, GK2A, GOSAT-GW 뉴스, MISR ASDC, TROPOMI L2, CERA-20C)의 새 공식 주소는 웹 확인이 막혀 오늘도 찾아보지 못했습니다.",
-    "참고(12/19 저장 사본 기준, 원문 미확인): Earthdata 목록에 'Discontinuation of the MODIS Near Real-Time Flood Map Product (MCDWD_L3_NRT)'(12/16, Data Retiring)가 새로 보입니다. 사이트에 해당 자료가 있는지·원문 확인이 필요합니다."
+    "직접 확인(크롬): ①단계가 08:14에 운영자 크롬으로 Earthdata 공지 목록·MERRA-2 소식·GES DISC 공지·NWS 공지·Copernicus Marine 공지·환경위성센터 공지를 확인했습니다. 새 공지 4건(급한 것 2건: CS3SMOS 생산 중단, ICESat-2 Quick Look 중단 / 주간 2건: GEMS 새 판, NOMADS 주소 이전 예고)을 후보로 올렸고, CERA-20C는 Access denied로 확인하지 못했습니다.",
+    "changes.json run_at 2026-12-23T05:49:53+09:00 — 오늘 새벽 감지는 정상 실행됨.",
+    "Earthdata 공지 목록: 최근 7일 새 글은 'ICESat-2 Quick Look Data Products Delayed'(12/22) 1건뿐. MERRA-2 소식·GES DISC 공지 API에도 최근 7일 관련 새 글 없음(giovanni 시험 글만).",
+    "CS3SMOS 원문의 시작 시각은 '2026-12-14 13:00 UTC'로 적혀 있으나 게시일은 12/22이고 품질 저하는 12/16 이후 배포분이라 적혀 있어, 시각은 원문 표기 그대로 옮겼습니다. 개별 글 고유 주소가 없어 공지 목록 주소를 source로 둡니다.",
+    "운영자 확인 필요: GEMS 공지만 넣고 gems.yaml 본문·변수 표 note의 판 번호(2026-10 기준, 예: NO2 v4.0.1)는 고치지 않았습니다. 원문의 '변경 전' BSR 판(V3.0.1)이 사이트 표기(v3.0.0)와 달라 본문 갱신은 따로 판단해 주세요(주간 PR #59 본문에도 적음). GEMS 영어 공지는 원문이 한국어뿐이라 버전표를 옮긴 표현입니다.",
+    "운영자 확인 필요(12/22부터 보류, 상태 같음): Terra 새 관측 종료(12/1) 원문(https://www.earthdata.nasa.gov/data/alerts-outages/new-terra-observations-ended-december-1-2026) — Terra+Aqua 합성 MCD 제품(modis-albedo·modis-burned-area·modis-landcover)에 공지를 넣을지 판단 대기.",
+    "크롬 확인 안 됨: CERA-20C(https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/cera-20c)는 크롬에서도 Access denied. AWI CS2SMOS·PO.DAAC 공지·LP DAAC 개별 카탈로그 페이지는 이번 ①단계에서 열지 않았습니다(errors에 남김).",
+    "①단계 크롬 탭 정리: 작업이 연 탭 3개 중 2개(Copernicus Marine 공지, GitHub PR 목록)가 운영자 크롬에 남아 있을 수 있습니다.",
+    "7일 넘게 실패한 주소(AWI spaces 37회, GK2A 공지 JSON·GOSAT 소식·TROPOMI L2 페이지 73회)는 이 작업이 웹을 열지 않아 새 주소를 찾지 못했습니다. GK2A 공지 JSON은 12/22 크롬에서 정상으로 열렸습니다(감시 방식 문제로 보임)."
   ]
 }
