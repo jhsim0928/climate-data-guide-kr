@@ -19,7 +19,7 @@ provider: NASA GSFC 강수처리시스템(PPS)·GPM 과학팀 (배포 NASA GES D
 status: delayed
 status_note: >-
   연구용 Final Run(V07)은 2025년 9월 30일 자료를 끝으로 멈춰 있습니다. 입력 산출물(GPROF·CORRA)이 V08로 바뀌면서 V07 코드로는
-  이어 만들 수 없기 때문이며, NASA는 2026년 8월 공지에서 1998년부터 다시 만든 V08 Final을 '2026년 가을'에 내놓을 가능성이 높다고 밝혔습니다.
+  이어 만들 수 없기 때문이며, NASA는 2026년 12월 공지에서 1998년부터 다시 만드는 V08 Final을 잠정적으로 2027년 4월, Early·Late Run의 V08 전환을 2027년 8월에 하겠다고 밝혔습니다.
   준실시간 Early·Late Run은 V07 알고리즘에 GPROF V08 입력을 쓴 '혼합(hybrid)' 상태(파일 이름 V07C)로 매일 계속 나오고 있습니다(2026-10-12 확인 시 2026년 10월 11일분까지).
 
 period:
@@ -332,6 +332,12 @@ transitions:
         url: https://www.earthdata.nasa.gov/data/alerts-outages/gpm-version-08-reprocessing
 
 notices:
+  - date: "2026-12-28"
+    level: warning
+    title: IMERG V08 일정 재조정 — Final은 2027년 4월, Early·Late는 2027년 8월 예정
+    body: >-
+      NASA는 상위 산출물(CORRA·TRMM PR·GPROF)의 V08 재처리가 아직 끝나지 않아 IMERG V08 공개가 늦어진다고 밝혔습니다. 1998년부터 다시 만드는 V08 Final Run은 잠정적으로 2027년 4월, Early·Late Run의 실시간 처리 V08 전환은 2027년 8월 예정이며, 그때까지 최신 버전은 V07입니다(Final은 2025년 9월에서 멈춤, Early·Late는 hybrid 모드).
+    source: https://gpm.nasa.gov/data/news/update-imerg-v08-transition-schedule-dec-2026
   - date: "2026-12-09"
     level: warning
     title: GES DISC 웹사이트·헬프데스크 메일 종료 — Earthdata로 이전 (12월 16일)
@@ -417,4 +423,4 @@ watch_urls:
   - https://disc.gsfc.nasa.gov/information/alerts
   - https://gpm1.gesdisc.eosdis.nasa.gov/data/GPM_L3/
 
-last_verified: "2026-12-13"
+last_verified: "2026-12-30"

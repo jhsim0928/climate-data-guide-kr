@@ -19,7 +19,7 @@ provider: NASA GSFC Precipitation Processing System (PPS) and GPM Science Team (
 status: delayed
 status_note: >-
   The research-grade Final Run (V07) ends with data for 30 September 2025: its parent products (GPROF, CORRA) are moving to V08, and continuing with the V07 code would create discontinuities.
-  In its August 2026 update NASA said it "seems more likely that IMERG V08 Final Run will be released in the fall of 2026", reprocessed from 1998.
+  In its December 2026 update NASA said the Final Run will transition to V08 first, with a retrospective record beginning in 1998, "tentatively in April 2027", followed by the Late and Early Runs "tentatively in August 2027".
   The near-real-time Early and Late Runs continue daily in a "hybrid" mode — the V07 algorithm ingesting GPROF V08 (file version V07C) — and ran through 11 October 2026 when checked on 2026-10-12.
 
 period:
@@ -332,6 +332,12 @@ transitions:
         url: https://www.earthdata.nasa.gov/data/alerts-outages/gpm-version-08-reprocessing
 
 notices:
+  - date: "2026-12-28"
+    level: warning
+    title: Update to the IMERG V08 Transition Schedule, Dec. 2026
+    body: >-
+      As of December 22, 2026, the IMERG V08 reprocessing is still pending. The Final Run will transition to V08 first, generating a retrospective record beginning in 1998, tentatively in April 2027; the Initial Processing for the Late and Early Runs will then switch to V08, tentatively in August 2027. Currently, the latest version of IMERG is V07.
+    source: https://gpm.nasa.gov/data/news/update-imerg-v08-transition-schedule-dec-2026
   - date: "2026-12-09"
     level: warning
     title: GES DISC website and help desk email will be discontinued on December 16, 2026
@@ -417,4 +423,4 @@ watch_urls:
   - https://disc.gsfc.nasa.gov/information/alerts
   - https://gpm1.gesdisc.eosdis.nasa.gov/data/GPM_L3/
 
-last_verified: "2026-12-13"
+last_verified: "2026-12-30"
