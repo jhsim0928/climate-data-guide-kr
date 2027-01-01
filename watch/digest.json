@@ -1,12 +1,12 @@
 {
-  "date": "2027-01-01",
-  "reviewed_at": "2027-01-01T08:46:15+09:00",
-  "summary": "공지 페이지 274곳 중 19곳이 바뀌었으나 모두 새 공지가 아니어서 오늘 새 공지 후보는 없습니다(①단계 크롬 확인에서도 새 공지 없음).",
+  "date": "2027-01-02",
+  "reviewed_at": "2027-01-02T08:46:23+09:00",
+  "summary": "공지 페이지 274곳 중 17곳이 바뀌었으나 모두 새 공지가 아니어서 오늘 새 공지 후보는 없습니다(①단계 크롬 확인에서도 새 공지 없음).",
   "watch": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "checked": 274,
-    "ok": 224,
-    "changed": 19
+    "ok": 225,
+    "changed": 17
   },
   "candidates": [],
   "pr": null,
@@ -58,16 +58,10 @@
   "ignored": [
     {
       "datasets": [
-        "airs",
-        "aura-mls",
-        "omi",
-        "calipso",
-        "misr",
-        "modis-albedo",
-        "oco2"
+        "airs"
       ],
-      "url": "https://science.nasa.gov/mission/aura/ 외 aqua.nasa.gov·science.nasa.gov 미션 페이지 6곳",
-      "reason": "NASA 일반 뉴스(우주정거장·Artemis·새해·별보기) 목록만 바뀜"
+      "url": "https://aqua.nasa.gov/",
+      "reason": "NASA 뉴스 배너(우주정거장·Artemis·새해 글)만 바뀜"
     },
     {
       "datasets": [
@@ -78,10 +72,22 @@
     },
     {
       "datasets": [
+        "aura-mls",
+        "omi",
+        "calipso",
+        "misr",
+        "modis-albedo",
+        "oco2"
+      ],
+      "url": "https://science.nasa.gov/mission/aura/ 외 NASA 미션 페이지 6곳",
+      "reason": "NASA 뉴스 배너만 바뀜"
+    },
+    {
+      "datasets": [
         "cfsr-cfsv2"
       ],
       "url": "https://gdex.ucar.edu/datasets/d094000/",
-      "reason": "자료 기간·용량 일상 갱신(2026-12-31까지)"
+      "reason": "자료 기간·용량 정기 갱신"
     },
     {
       "datasets": [
@@ -95,14 +101,7 @@
         "cs3smos"
       ],
       "url": "https://data.marine.copernicus.eu/product/SEAICE_GLO_PHY_L4_NRT_011_014/description",
-      "reason": "자료 기간 일상 갱신(2026-12-26까지)"
-    },
-    {
-      "datasets": [
-        "gems"
-      ],
-      "url": "https://nesc.nier.go.kr/ko/html/svc/openapi/explain.do (board/bbs/24, cntnts/104 포함)",
-      "reason": "메뉴 '정지궤도 뷰어'와 기존 Open-API 안내 문구가 다시 읽힌 것으로 새 공지 아님"
+      "reason": "자료 기간 정기 갱신"
     },
     {
       "datasets": [
@@ -116,7 +115,7 @@
         "merra2"
       ],
       "url": "https://gmao.gsfc.nasa.gov/operations/status.php",
-      "reason": "일상 처리 현황 시각 갱신"
+      "reason": "생산 상태 표의 시각만 바뀜(MERRA-2 Nominal)"
     },
     {
       "datasets": [
@@ -124,27 +123,26 @@
         "sea-ice-index"
       ],
       "url": "https://nsidc.org/data/g02202/versions/6 (g02135 포함)",
-      "reason": "인용문의 접근 날짜만 바뀜"
+      "reason": "인용문 접속 날짜만 바뀜"
     },
     {
       "datasets": [
-        "imerg",
-        "gpcp"
+        "smos-sss"
       ],
-      "url": "https://www.earthdata.nasa.gov/data/alerts-outages/data-recall-pps-reprocessing-v08-noaa16-amsub-granules",
-      "reason": "2002~2006년 NOAA-16 AMSU-B L1C·L2 GPROF V08 그래뉼 재처리(12/31) — 사이트 자료(IMERG V07·GPCP)가 아닌 GPM 개별 센서 그래뉼에 관한 글"
+      "url": "https://www.catds.fr/",
+      "reason": "뉴스 날짜 표기 형식만 바뀜. 최신 글 'Closure of the Sipad server'(12/8)는 smos-sss에 이미 공지 있음"
     },
     {
       "datasets": [
-        "pace-oci"
+        "smap"
       ],
-      "url": "https://www.earthdata.nasa.gov/data/alerts-outages/new-pace-inland-waters-nearshore-coastal-products",
-      "reason": "미국 본토·알래스카 내륙수(ILW)·CyAN 지역 시험 신제품으로 사이트의 전지구 해양 산출물과 다른 자료"
+      "url": "https://www.earthdata.nasa.gov/data/alerts-outages/near-real-time-smap-l2-soil-moisture-delivery-delayed",
+      "reason": "1/1 NRT SMAP L2 복사계 토양수분(36 km, V107) 전송 지연 — 사이트 smap은 L3·L4 자료라 해당 제품 아님"
     },
     {
       "datasets": [],
       "url": "https://www.earthdata.nasa.gov/data/alerts-outages",
-      "reason": "BioSCape 항공 자료·GEDI V3 공개(12/30)는 사이트에 없는 자료"
+      "reason": "최근 7일 다른 글(GPM NOAA-16 AMSU-B 재처리 12/31, BioSCape·GEDI V3 12/30, PACE 내륙수 12/29)은 사이트 자료 해당 없음"
     }
   ],
   "errors": [
@@ -155,7 +153,7 @@
         "gsmap"
       ],
       "error": "HTTP 503",
-      "fails": 4,
+      "fails": 5,
       "last_ok": "2026-12-28"
     },
     {
@@ -164,7 +162,7 @@
         "calipso"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 10,
+      "fails": 11,
       "last_ok": null
     },
     {
@@ -173,7 +171,7 @@
         "cryosat2-sit"
       ],
       "error": "ConnectTimeout: HTTPSConnectionPool(host='spaces.awi.de', port=443): Max retries exceeded with url: /pages/viewrecentblogposts.action?key=SIRAL (Caused by ConnectTimeoutError(<HTTPSConnection(host='spaces.awi.de', po",
-      "fails": 46,
+      "fails": 47,
       "last_ok": "2026-11-18"
     },
     {
@@ -183,8 +181,8 @@
         "cs3smos",
         "smos-sit"
       ],
-      "error": "ConnectTimeout: HTTPSConnectionPool(host='spaces.awi.de', port=443): Max retries exceeded with url: /spaces/CS2SMOS/overview (Caused by ConnectTimeoutError(<HTTPSConnection(host='spaces.awi.de', port=443) at 0x7f88c5",
-      "fails": 46,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='spaces.awi.de', port=443): Max retries exceeded with url: /spaces/CS2SMOS/overview (Caused by ConnectTimeoutError(<HTTPSConnection(host='spaces.awi.de', port=443) at 0x7f9628",
+      "fails": 47,
       "last_ok": "2026-11-18"
     },
     {
@@ -193,8 +191,17 @@
         "cs3smos"
       ],
       "error": "ConnectTimeout: HTTPSConnectionPool(host='spaces.awi.de', port=443): Max retries exceeded with url: /spaces/CS2SMOS/pages/297634429/CryoSat-2+Sentinel-3+SMOS+Merged+Sea+Ice+Thickness (Caused by ConnectTimeoutError(<H",
-      "fails": 46,
+      "fails": 47,
       "last_ok": "2026-11-18"
+    },
+    {
+      "url": "https://esa-worldcover.org/en/news",
+      "datasets": [
+        "esa-worldcover"
+      ],
+      "error": "HTTP 503",
+      "fails": 3,
+      "last_ok": "2026-12-30"
     },
     {
       "url": "https://podaac.jpl.nasa.gov/announcements",
@@ -204,8 +211,8 @@
         "smap-sss",
         "swot"
       ],
-      "error": "ConnectTimeout: HTTPSConnectionPool(host='podaac.jpl.nasa.gov', port=443): Max retries exceeded with url: /announcements (Caused by ConnectTimeoutError(<HTTPSConnection(host='podaac.jpl.nasa.gov', port=443) at 0x7f88",
-      "fails": 12,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='podaac.jpl.nasa.gov', port=443): Max retries exceeded with url: /announcements (Caused by ConnectTimeoutError(<HTTPSConnection(host='podaac.jpl.nasa.gov', port=443) at 0x7f96",
+      "fails": 13,
       "last_ok": "2026-12-20"
     },
     {
@@ -214,7 +221,7 @@
         "ghrsst-mur"
       ],
       "error": "ConnectTimeout: HTTPSConnectionPool(host='podaac.jpl.nasa.gov', port=443): Max retries exceeded with url: /dataset/MUR-JPL-L4-GLOB-v4.1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='podaac.jpl.nasa.gov', port",
-      "fails": 12,
+      "fails": 13,
       "last_ok": "2026-12-20"
     },
     {
@@ -223,7 +230,7 @@
         "gimms-ndvi"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 10,
+      "fails": 11,
       "last_ok": null
     },
     {
@@ -232,7 +239,7 @@
         "giomas"
       ],
       "error": "ConnectTimeout: HTTPSConnectionPool(host='pscfiles.apl.washington.edu', port=443): Max retries exceeded with url: /zhang/Global_seaice/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='pscfiles.apl.washington.ed",
-      "fails": 11,
+      "fails": 12,
       "last_ok": "2026-12-21"
     },
     {
@@ -241,7 +248,19 @@
         "gk2a"
       ],
       "error": "브라우저로도 본문이 비어 있음",
-      "fails": 82,
+      "fails": 83,
+      "last_ok": null
+    },
+    {
+      "url": "https://www.earthdata.nasa.gov/centers/ob-daac",
+      "datasets": [
+        "goci",
+        "modis-ocean",
+        "pace-oci",
+        "viirs-ocean"
+      ],
+      "error": "HTTP 403 / HTTP 403 (브라우저)",
+      "fails": 11,
       "last_ok": null
     },
     {
@@ -250,7 +269,7 @@
         "gosat"
       ],
       "error": "HTTP 404 / HTTP 404 (브라우저)",
-      "fails": 82,
+      "fails": 83,
       "last_ok": null
     },
     {
@@ -259,7 +278,7 @@
         "icesat2-sit"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 9,
+      "fails": 10,
       "last_ok": "2026-12-23"
     },
     {
@@ -268,7 +287,7 @@
         "misr"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 10,
+      "fails": 11,
       "last_ok": null
     },
     {
@@ -280,7 +299,7 @@
         "viirs-cloud"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 10,
+      "fails": 11,
       "last_ok": null
     },
     {
@@ -289,7 +308,7 @@
         "modis-aerosol"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 10,
+      "fails": 11,
       "last_ok": null
     },
     {
@@ -298,7 +317,7 @@
         "modis-burned-area"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 13,
+      "fails": 14,
       "last_ok": "2026-12-19"
     },
     {
@@ -307,7 +326,7 @@
         "modis-cloud"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 10,
+      "fails": 11,
       "last_ok": null
     },
     {
@@ -316,7 +335,17 @@
         "modis-et"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 13,
+      "fails": 14,
+      "last_ok": "2026-12-19"
+    },
+    {
+      "url": "https://www.earthdata.nasa.gov/data/alerts-outages/transition-from-modis-viirs",
+      "datasets": [
+        "modis-lai",
+        "modis-vi"
+      ],
+      "error": "HTTP 403 / HTTP 403 (브라우저)",
+      "fails": 14,
       "last_ok": "2026-12-19"
     },
     {
@@ -325,7 +354,7 @@
         "modis-landcover"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 13,
+      "fails": 14,
       "last_ok": "2026-12-19"
     },
     {
@@ -334,7 +363,7 @@
         "modis-lst"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 13,
+      "fails": 14,
       "last_ok": "2026-12-19"
     },
     {
@@ -343,7 +372,7 @@
         "piomas"
       ],
       "error": "ConnectTimeout: HTTPSConnectionPool(host='pscfiles.apl.uw.edu', port=443): Max retries exceeded with url: /zhang/PIOMAS/data/v2.1/heff/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='pscfiles.apl.uw.edu', port",
-      "fails": 11,
+      "fails": 12,
       "last_ok": "2026-12-21"
     },
     {
@@ -352,7 +381,7 @@
         "smap"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 9,
+      "fails": 10,
       "last_ok": "2026-12-23"
     },
     {
@@ -361,7 +390,7 @@
         "swot"
       ],
       "error": "ConnectTimeout: HTTPSConnectionPool(host='podaac.jpl.nasa.gov', port=443): Max retries exceeded with url: /SWOT-events/SWOT_events.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='podaac.jpl.nasa.gov', port",
-      "fails": 12,
+      "fails": 13,
       "last_ok": "2026-12-20"
     },
     {
@@ -370,7 +399,7 @@
         "tropomi"
       ],
       "error": "HTTP 404 / HTTP 404 (브라우저)",
-      "fails": 82,
+      "fails": 83,
       "last_ok": null
     },
     {
@@ -379,7 +408,7 @@
         "viirs-aerosol"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 10,
+      "fails": 11,
       "last_ok": null
     },
     {
@@ -388,7 +417,7 @@
         "viirs-aerosol"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 10,
+      "fails": 11,
       "last_ok": null
     },
     {
@@ -397,7 +426,7 @@
         "viirs-albedo"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 13,
+      "fails": 14,
       "last_ok": "2026-12-19"
     },
     {
@@ -406,7 +435,18 @@
         "viirs-burned-area"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 13,
+      "fails": 14,
+      "last_ok": "2026-12-19"
+    },
+    {
+      "url": "https://www.earthdata.nasa.gov/data/alerts-outages/suomi-npp-data-product-delivery-cease-november-1-2026",
+      "datasets": [
+        "viirs-burned-area",
+        "viirs-lai",
+        "viirs-vi"
+      ],
+      "error": "HTTP 403 / HTTP 403 (브라우저)",
+      "fails": 14,
       "last_ok": "2026-12-19"
     },
     {
@@ -415,7 +455,7 @@
         "viirs-cloud"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 10,
+      "fails": 11,
       "last_ok": null
     },
     {
@@ -424,7 +464,7 @@
         "viirs-cloud"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 10,
+      "fails": 11,
       "last_ok": null
     },
     {
@@ -433,7 +473,7 @@
         "viirs-lai"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 13,
+      "fails": 14,
       "last_ok": "2026-12-19"
     },
     {
@@ -442,7 +482,7 @@
         "viirs-lst"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 13,
+      "fails": 14,
       "last_ok": "2026-12-19"
     },
     {
@@ -451,7 +491,7 @@
         "viirs-lst"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 13,
+      "fails": 14,
       "last_ok": "2026-12-19"
     },
     {
@@ -460,7 +500,7 @@
         "viirs-snow"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 9,
+      "fails": 10,
       "last_ok": "2026-12-23"
     },
     {
@@ -469,18 +509,34 @@
         "viirs-vi"
       ],
       "error": "HTTP 403 / HTTP 403 (브라우저)",
-      "fails": 13,
+      "fails": 14,
       "last_ok": "2026-12-19"
+    },
+    {
+      "datasets": [
+        "cera-20c"
+      ],
+      "url": "https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/cera-20c",
+      "error": "크롬 확인 안 됨: 로그인 요구(Access denied)",
+      "fails": null
+    },
+    {
+      "datasets": [
+        "carra2"
+      ],
+      "url": "https://confluence.ecmwf.int/x/-wUiEw",
+      "error": "크롬 확인 안 됨: ECMWF Confluence 'Service not available'",
+      "fails": null
     }
   ],
   "notes": [
-    "직접 확인(크롬): 새 공지 없음 — Earthdata 공지 목록 최근 7일 글(GPM NOAA-16 AMSU-B 그래뉼 재처리 12/31, BioSCape·GEDI V3 공개 12/30, PACE 내륙수 신제품 12/29, ICESat-2 Quick Look 지연 해결)은 사이트 자료 해당 없음. MERRA-2 소식·GES DISC 공지도 새 공지 없음. ①단계 08:14 완료.",
-    "새벽 감지 정상: changes.json run_at 2027-01-01T05:50+09:00, 274곳 중 224곳 정상, 19곳 바뀜 — 모두 메뉴·뉴스·날짜·기간 갱신으로 새 공지 아님.",
+    "직접 확인(크롬): 새 공지 없음 — Earthdata 공지 목록 새 글은 NRT SMAP L2 토양수분 전송 지연(1/1, 진행 중) 하나로 사이트 smap(L3·L4) 해당 제품 아님. MERRA-2 소식·GES DISC 공지 최근 7일 새 글 없음, GMAO 상태 MERRA-2 Nominal.",
+    "새벽 감지 정상: run_at 2027-01-02T05:58+09:00, 274곳 중 225곳 정상, 17곳 바뀜 — 모두 뉴스 배너·날짜·기간 갱신으로 새 공지 아님.",
+    "참고: NRT SMAP L2 토양수분 전송 지연은 1/4(월)까지 복구 안 될 수 있다고 안내됨. smap 자료에 넣기를 원하면 운영자가 판단해 주세요(https://www.earthdata.nasa.gov/data/alerts-outages/near-real-time-smap-l2-soil-moisture-delivery-delayed).",
     "운영자 확인 필요(12/22부터 보류, 원문 변화 없음 — LAST UPDATED 12/2): Terra 새 관측 종료(12/1) — Terra+Aqua 합성 MCD 제품(modis-albedo·modis-burned-area·modis-landcover)에 공지를 넣을지 판단 대기(https://www.earthdata.nasa.gov/data/alerts-outages/new-terra-observations-ended-december-1-2026).",
-    "운영자 확인 필요(12/25부터 보류): OCO-3 Safe Mode — 여전히 Active Outage, 해결일 TBD(LAST UPDATED 12/28, 변화 없음). 사이트에 OCO-3 별도 자료 없음(https://www.earthdata.nasa.gov/data/alerts-outages/oco-3-enters-safe-mode-following-iss-anomaly).",
-    "크롬 확인 안 됨: CERA-20C 페이지(로그인 요구), ECMWF Confluence 'Service not available'(CARRA2 Known issues·ERA5-Land·ERA-Interim 문서, https://confluence.ecmwf.int/x/-wUiEw) — 내일 다시 확인.",
-    "NSIDC 소식 주소(smap·viirs·icesat-2 news)는 Earthdata로 넘겨져 소식 목록이 없어 Earthdata 공지 목록으로 대신 확인함. Earthdata 개별 카탈로그 페이지(403)도 공지 목록으로 대신 확인(최근 7일 관련 새 글 없음).",
-    "watch_urls 교체 제안(이전부터): nsidc.org/data/smap/news·viirs/news·icesat-2/news → Earthdata 공지 목록 필터 주소 등. 7일 넘게 실패 중인 spaces.awi.de·gosat-gw news(404)·tropomi.eu(404)·nmsc JSON도 주소 점검 필요(새 주소는 이번 실행에서 웹을 열지 않아 찾지 않음).",
-    "오늘 새 공지 후보 0건. 열린 공지 PR은 주간 PR #62(2027-01-04 월 승인, 3건) 하나뿐."
+    "운영자 확인 필요(12/25부터 보류): OCO-3 Safe Mode — 여전히 Active Outage, 해결일 TBD. 사이트에 OCO-3 별도 자료 없음(https://www.earthdata.nasa.gov/data/alerts-outages/oco-3-enters-safe-mode-following-iss-anomaly).",
+    "403 실패 중인 Earthdata 개별 카탈로그·센터 페이지와 NSIDC 소식 주소(smap·viirs·icesat-2)는 Earthdata 공지 목록으로 대신 확인함(최근 7일 해당 자료 새 글 없음). 목록 자체와 MERRA-2 소식은 크롬으로 확인해 errors에서 뺐습니다.",
+    "watch_urls 확인 필요(오래 실패): gosat-gw.nies.go.jp/en/news/·tropomi.eu level-2-products HTTP 404 83회, GK2A JSON 빈 본문 83회, AWI spaces 47회.",
+    "열린 공지 PR은 주간 PR #62(2027-01-04 월 승인, 3건) 하나. 오늘 새 후보 없어 PR 변경 없음. 지난 3일 인계 기록 중 미반영분 없음."
   ]
 }
